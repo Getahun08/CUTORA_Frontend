@@ -8,6 +8,7 @@ import { meApi } from "@/lib/api/endpoints";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { PageHeader } from "@/components/ui/page-header";
 import { toast } from "sonner";
 import { useAuthStore } from "@/lib/stores/auth";
 
@@ -39,7 +40,7 @@ export default function ProfilePage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold text-gray-900">Profile</h1>
+      <PageHeader title="Profile" />
 
       <Card>
         <CardHeader>

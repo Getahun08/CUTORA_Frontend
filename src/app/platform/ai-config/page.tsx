@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardHeader, CardContent } from "@/components/ui/card";
 import { Spinner } from "@/components/ui/spinner";
+import { PageHeader } from "@/components/ui/page-header";
 import { toast } from "sonner";
 
 export default function PlatformAIConfigPage() {
@@ -38,10 +39,7 @@ export default function PlatformAIConfigPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-gray-900">AI Configuration</h1>
-      <p className="mt-1 text-sm text-gray-500">
-        Face-analysis provider and data-retention policy.
-      </p>
+      <PageHeader title="AI Configuration" description="Face-analysis provider and data-retention policy." />
 
       <form onSubmit={handleSave} className="mt-6 space-y-6">
         <Card>

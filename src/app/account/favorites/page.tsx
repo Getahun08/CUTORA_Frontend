@@ -5,6 +5,7 @@ import { meApi } from "@/lib/api/endpoints";
 import { StyleGrid } from "@/features/catalog/style-grid";
 import { Spinner } from "@/components/ui/spinner";
 import { EmptyState } from "@/components/ui/empty-state";
+import { PageHeader } from "@/components/ui/page-header";
 import { HeartIcon } from "@heroicons/react/24/outline";
 
 export default function FavoritesPage() {
@@ -18,7 +19,7 @@ export default function FavoritesPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-gray-900">Favorites</h1>
+      <PageHeader title="Favorites" />
       <p className="mt-1 text-gray-600">Your saved styles</p>
 
       {styles.length === 0 ? (

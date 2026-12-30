@@ -5,6 +5,7 @@ import { meApi } from "@/lib/api/endpoints";
 import { Spinner } from "@/components/ui/spinner";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Button } from "@/components/ui/button";
+import { PageHeader } from "@/components/ui/page-header";
 import { BellIcon } from "@heroicons/react/24/outline";
 import { format, parseISO } from "date-fns";
 import clsx from "clsx";
@@ -35,7 +36,7 @@ export default function NotificationsPage() {
   return (
     <div>
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-gray-900">Notifications</h1>
+        <PageHeader title="Notifications" />
         {unreadCount > 0 && (
           <Button size="sm" variant="outline" onClick={markAllRead}>
             Mark all read ({unreadCount})

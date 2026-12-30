@@ -6,6 +6,7 @@ import { shopAdminApi } from "@/lib/api/endpoints";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { StatCard } from "@/features/dashboard/stat-card";
 import { Spinner } from "@/components/ui/spinner";
+import { PageHeader } from "@/components/ui/page-header";
 import {
   UsersIcon,
   CalendarDaysIcon,
@@ -49,7 +50,7 @@ export default function AnalyticsPage() {
 
   return (
     <div className="space-y-8">
-      <h1 className="text-2xl font-bold text-gray-900">Analytics</h1>
+      <PageHeader title="Analytics" />
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard title="Total Customers" value={customers?.values.reduce((a, b) => a + b, 0) ?? 0} icon={<UsersIcon className="h-6 w-6" />} />

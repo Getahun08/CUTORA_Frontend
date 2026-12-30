@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
 import { Modal } from "@/components/ui/modal";
 import { Spinner } from "@/components/ui/spinner";
+import { PageHeader } from "@/components/ui/page-header";
 import { PlusIcon, PencilIcon, TrashIcon } from "@heroicons/react/24/outline";
 import { toast } from "sonner";
 
@@ -66,7 +67,7 @@ export default function ServicesManagementPage() {
   return (
     <div>
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-gray-900">Services</h1>
+        <PageHeader title="Services" />
         <Button size="sm" onClick={() => { setEditId(null); setForm({ name: "", duration_min: "30", price: "0", currency: "ETB" }); setShowForm(true); }}>
           <PlusIcon className="h-4 w-4" /> Add Service
         </Button>

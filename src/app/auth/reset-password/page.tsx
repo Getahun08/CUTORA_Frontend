@@ -39,8 +39,8 @@ function ResetPasswordPageContent() {
   return (
     <Card>
       <CardContent className="p-8">
-        <h1 className="text-2xl font-bold text-gray-900">Set new password</h1>
-        {error && <div className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</div>}
+        <h1 className="mb-6 text-h3 font-semibold text-ivory">Set new password</h1>
+        {error && <div className="mb-5 rounded-control bg-red-100 px-3.5 py-3 text-sm text-red-700 ring-1 ring-inset ring-red-300/40">{error}</div>}
         <form onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-4">
           <Input
             label="New Password"

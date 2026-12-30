@@ -8,6 +8,7 @@ import { aiApi } from "@/lib/api/endpoints";
 import { Select } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { PageHeader } from "@/components/ui/page-header";
 import { toast } from "sonner";
 
 const schema = z.object({
@@ -45,7 +46,7 @@ export default function QuestionnairePage() {
 
   return (
     <div className="mx-auto max-w-lg">
-      <h1 className="text-2xl font-bold text-gray-900">Hair Questionnaire</h1>
+      <PageHeader title="Hair Questionnaire" />
       <p className="mt-1 text-gray-600">
         Tell us about your hair and preferences to get personalized recommendations.
       </p>

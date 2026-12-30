@@ -28,7 +28,7 @@ export default function ForgotPasswordPage() {
       <CardContent className="p-8">
         {sent ? (
           <div className="text-center">
-            <h1 className="text-2xl font-bold text-gray-900">Check your email</h1>
+            <h1 className="mb-6 text-h3 font-semibold text-ivory">Check your email</h1>
             <p className="mt-2 text-gray-600">
               If an account exists with that email, we&apos;ve sent a password reset link.
             </p>
@@ -38,8 +38,10 @@ export default function ForgotPasswordPage() {
           </div>
         ) : (
           <>
-            <h1 className="text-2xl font-bold text-gray-900">Reset your password</h1>
-            <p className="mt-1 text-sm text-gray-600">Enter your email and we&apos;ll send a reset link</p>
+            <div className="mb-6">
+          <h1 className="text-h3 font-semibold text-ivory">Reset your password</h1>
+          <p className="mt-1.5 text-sm text-muted">Enter your email and we&apos;ll send a reset link</p>
+        </div>
             <form onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-4">
               <Input label="Email" type="email" error={errors.email?.message} {...register("email")} />
               <Button type="submit" loading={isSubmitting} className="w-full">

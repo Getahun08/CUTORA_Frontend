@@ -6,6 +6,7 @@ import { staffApi } from "@/lib/api/endpoints";
 import { StatCard } from "@/features/dashboard/stat-card";
 import { OrderQueue } from "@/features/dashboard/order-queue";
 import { Spinner } from "@/components/ui/spinner";
+import { PageHeader } from "@/components/ui/page-header";
 import { toast } from "sonner";
 import {
   ClockIcon,
@@ -41,7 +42,7 @@ export default function StaffDashboardPage() {
 
   return (
     <div className="space-y-8">
-      <h1 className="text-2xl font-bold text-gray-900">Dashboard</h1>
+      <PageHeader title="Dashboard" />
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         <StatCard title="Pending" value={stats?.pending ?? 0} icon={<ClockIcon className="h-6 w-6" />} />

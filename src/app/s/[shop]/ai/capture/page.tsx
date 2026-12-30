@@ -6,6 +6,7 @@ import { CameraView } from "@/features/ai-capture/camera-view";
 import { CapturePreview } from "@/features/ai-capture/capture-preview";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
+import { PageHeader } from "@/components/ui/page-header";
 import { aiApi } from "@/lib/api/endpoints";
 import { toast } from "sonner";
 
@@ -74,7 +75,7 @@ export default function CapturePage() {
 
   return (
     <div className="mx-auto max-w-lg">
-      <h1 className="text-2xl font-bold text-gray-900">Capture Your Photos</h1>
+      <PageHeader title="Capture Your Photos" />
       <p className="mt-1 text-gray-600">Take three photos: front, left side, and right side.</p>
 
       <div className="mt-4 flex gap-2">

@@ -32,7 +32,7 @@ export function DropdownMenu({ trigger, items, align = "right" }: DropdownMenuPr
       >
         <MenuItems
           className={clsx(
-            "absolute z-10 mt-1 w-48 rounded-lg border border-line bg-surface py-1 shadow-lg shadow-black/50",
+            "absolute z-20 mt-1.5 w-52 overflow-hidden rounded-card border border-line-strong bg-elevated py-1 shadow-overlay",
             align === "right" ? "right-0" : "left-0",
           )}
         >
@@ -42,10 +42,10 @@ export function DropdownMenu({ trigger, items, align = "right" }: DropdownMenuPr
                 <button
                   onClick={item.onClick}
                   className={clsx(
-                    "flex w-full items-center gap-2 px-4 py-2 text-sm",
+                    "flex w-full items-center gap-2.5 px-3.5 py-2 text-sm transition-colors [&>svg]:size-4",
                     item.destructive
-                      ? focus ? "bg-red-50 text-red-700" : "text-red-600"
-                      : focus ? "bg-gray-50 text-gray-900" : "text-gray-700",
+                      ? focus ? "bg-red-100 text-red-700" : "text-red-600"
+                      : focus ? "bg-gray-200 text-ivory" : "text-muted",
                   )}
                 >
                   {item.icon}

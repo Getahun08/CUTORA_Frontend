@@ -10,6 +10,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { EmptyState } from "@/components/ui/empty-state";
 import { ConfirmDialog } from "@/features/orders/confirm-dialog";
 import { Pagination } from "@/components/ui/pagination";
+import { PageHeader } from "@/components/ui/page-header";
 import { CalendarIcon } from "@heroicons/react/24/outline";
 import { ReservationStatus } from "@/lib/api/types";
 import { format, parseISO } from "date-fns";
@@ -46,7 +47,7 @@ export default function ReservationsPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-gray-900">My Reservations</h1>
+      <PageHeader title="My Reservations" />
 
       {data?.results.length === 0 ? (
         <EmptyState

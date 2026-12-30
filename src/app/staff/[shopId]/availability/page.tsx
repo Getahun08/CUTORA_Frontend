@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
+import { PageHeader } from "@/components/ui/page-header";
 import { toast } from "sonner";
 import { useState } from "react";
 
@@ -54,7 +55,7 @@ export default function AvailabilityPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-gray-900">My Availability</h1>
+      <PageHeader title="My Availability" />
       <p className="mt-1 text-gray-600">Set your working hours for each day of the week.</p>
 
       <Card className="mt-6">

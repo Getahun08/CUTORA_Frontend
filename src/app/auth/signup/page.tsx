@@ -63,11 +63,13 @@ export default function SignupPage() {
   return (
     <Card>
       <CardContent className="p-8">
-        <h1 className="text-2xl font-bold text-gray-900">Create your account</h1>
-        <p className="mt-1 text-sm text-gray-600">Join CUTORA to find your perfect style</p>
+        <div className="mb-6">
+          <h1 className="text-h3 font-semibold text-ivory">Create your account</h1>
+          <p className="mt-1.5 text-sm text-muted">Join CUTORA to find your perfect style</p>
+        </div>
 
         {error && (
-          <div className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</div>
+          <div className="mb-5 rounded-control bg-red-100 px-3.5 py-3 text-sm text-red-700 ring-1 ring-inset ring-red-300/40">{error}</div>
         )}
 
         <form onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-4">
@@ -80,9 +82,9 @@ export default function SignupPage() {
           </Button>
         </form>
 
-        <p className="mt-6 text-center text-sm text-gray-600">
+        <p className="mt-6 text-center text-sm text-muted">
           Already have an account?{" "}
-          <Link href="/auth/login" className="font-medium text-primary-600 hover:text-primary-500">
+          <Link href="/auth/login" className="font-medium text-gold transition-colors hover:text-gold-light">
             Sign in
           </Link>
         </p>

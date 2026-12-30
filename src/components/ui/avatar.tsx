@@ -21,12 +21,12 @@ export function Avatar({ src, name, size = "md", className }: AvatarProps) {
     <img
       src={src}
       alt={name}
-      className={clsx("rounded-full object-cover", sizeClasses[size], className)}
+      className={clsx("shrink-0 rounded-full object-cover ring-1 ring-line", sizeClasses[size], className)}
     />
   ) : (
     <div
       className={clsx(
-        "flex items-center justify-center rounded-full bg-primary-100 font-medium text-primary-700",
+        "flex shrink-0 items-center justify-center rounded-full bg-primary-100 font-medium text-gold ring-1 ring-gold-dim/30",
         sizeClasses[size],
         className,
       )}

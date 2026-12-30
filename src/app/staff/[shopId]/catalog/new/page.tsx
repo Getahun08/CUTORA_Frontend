@@ -13,6 +13,7 @@ import { Select } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { ImageUpload } from "@/components/ui/image-upload";
+import { PageHeader } from "@/components/ui/page-header";
 import { HairLength, HairType, MaintenanceLevel } from "@/lib/api/types";
 import { toast } from "sonner";
 
@@ -79,7 +80,7 @@ export default function NewStylePage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-gray-900">Add New Style</h1>
+      <PageHeader title="Add New Style" />
 
       <Card className="mt-6">
         <CardContent>

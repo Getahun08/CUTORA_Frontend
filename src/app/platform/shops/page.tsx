@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { SearchInput } from "@/components/ui/search-input";
 import { Spinner } from "@/components/ui/spinner";
 import { Modal } from "@/components/ui/modal";
+import { PageHeader } from "@/components/ui/page-header";
 
 export default function PlatformShopsPage() {
   const [search, setSearch] = useState("");
@@ -40,7 +41,7 @@ export default function PlatformShopsPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-gray-900">Shop Management</h1>
+      <PageHeader title="Shop Management" />
 
       <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center">
         <SearchInput value={search} onChange={setSearch} placeholder="Search shops..." className="sm:w-80" />

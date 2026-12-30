@@ -27,7 +27,7 @@ export function Sheet({ open, onClose, title, children, side = "right" }: SheetP
           leaveFrom="opacity-100"
           leaveTo="opacity-0"
         >
-          <div className="fixed inset-0 bg-black/70 backdrop-blur-sm" />
+          <div className="fixed inset-0 bg-canvas/80 backdrop-blur-sm" />
         </TransitionChild>
 
         <TransitionChild
@@ -40,14 +40,14 @@ export function Sheet({ open, onClose, title, children, side = "right" }: SheetP
           leaveTo={isRight ? "translate-x-full" : "-translate-x-full"}
         >
           <DialogPanel
-            className={`fixed inset-y-0 ${isRight ? "right-0" : "left-0"} w-full max-w-sm bg-surface shadow-xl`}
+            className={`fixed inset-y-0 ${isRight ? "right-0" : "left-0"} w-full max-w-sm border-l border-line bg-surface shadow-overlay`}
           >
             <div className="flex h-full flex-col">
               <div className="flex items-center justify-between border-b px-4 py-3">
                 {title && (
                   <DialogTitle className="text-lg font-semibold">{title}</DialogTitle>
                 )}
-                <button onClick={onClose} className="rounded-lg p-1 text-gray-400 hover:text-gray-600">
+                <button onClick={onClose} className="rounded-control p-1 text-faint transition-colors hover:bg-elevated hover:text-ivory">
                   <XMarkIcon className="h-5 w-5" />
                 </button>
               </div>

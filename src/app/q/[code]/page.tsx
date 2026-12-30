@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { publicApi } from "@/lib/api/endpoints";
 import { Spinner } from "@/components/ui/spinner";
+import { PageHeader } from "@/components/ui/page-header";
 
 export default function QRRedirectPage() {
   const params = useParams();
@@ -21,7 +22,7 @@ export default function QRRedirectPage() {
   if (error) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center px-4 text-center">
-        <h1 className="text-2xl font-bold text-gray-900">QR Code Not Active</h1>
+        <PageHeader title="QR Code Not Active" />
         <p className="mt-2 text-gray-600">{error}</p>
         <p className="mt-4 text-sm text-gray-500">Please ask the shop for a new QR code.</p>
       </div>

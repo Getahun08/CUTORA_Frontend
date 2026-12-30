@@ -46,19 +46,19 @@ export default function PlatformLayout({ children }: { children: React.ReactNode
 
   return (
     <div className="flex min-h-screen bg-canvas">
-      <aside className="hidden w-64 border-r bg-surface lg:block">
-        <div className="border-b p-4">
+      <aside className="hidden w-64 shrink-0 border-r border-line bg-surface lg:block">
+        <div className="border-b border-line px-5 py-5">
           <Link href="/" aria-label="CUTORA home"><Logo variant="wordmark" size="sm" /></Link>
-          <p className="mt-1 text-xs text-gray-500">Platform Admin</p>
+          <p className="mt-2 text-[0.6875rem] uppercase tracking-wider text-faint">Platform Admin</p>
         </div>
-        <nav className="space-y-0.5 p-2">
+        <nav className="space-y-0.5 p-3">
           {navItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               className={clsx(
-                "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
-                pathname === item.href ? "bg-primary-50 text-primary-700 shadow-[inset_2px_0_0_0_var(--color-gold)]" : "text-gray-600 hover:bg-elevated hover:text-ivory",
+                "flex items-center gap-3 rounded-control px-3 py-2 text-sm font-medium transition-colors [&>svg]:size-[1.125rem] [&>svg]:shrink-0",
+                pathname === item.href ? "bg-primary-50 text-gold shadow-[inset_2px_0_0_0_var(--color-gold)]" : "text-muted hover:bg-elevated hover:text-ivory",
               )}
             >
               <item.icon className="h-5 w-5" />
@@ -67,7 +67,7 @@ export default function PlatformLayout({ children }: { children: React.ReactNode
           ))}
         </nav>
       </aside>
-      <main className="flex-1 p-6">{children}</main>
+      <main className="min-w-0 flex-1 p-6 lg:p-8">{children}</main>
     </div>
   );
 }

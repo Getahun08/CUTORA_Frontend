@@ -10,6 +10,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { Badge } from "@/components/ui/badge";
 import { ConfirmDialog } from "@/features/orders/confirm-dialog";
 import { SearchInput } from "@/components/ui/search-input";
+import { PageHeader } from "@/components/ui/page-header";
 import { PlusIcon, PencilIcon, TrashIcon } from "@heroicons/react/24/outline";
 import { toast } from "sonner";
 
@@ -43,7 +44,7 @@ export default function CatalogManagementPage() {
   return (
     <div>
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-gray-900">Catalog</h1>
+        <PageHeader title="Catalog" />
         <Link href={`/staff/${shopId}/catalog/new`}>
           <Button size="sm"><PlusIcon className="h-4 w-4" /> Add Style</Button>
         </Link>

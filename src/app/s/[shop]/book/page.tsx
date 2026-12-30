@@ -13,6 +13,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent } from "@/components/ui/card";
 import { Avatar } from "@/components/ui/avatar";
+import { PageHeader } from "@/components/ui/page-header";
 import { toast } from "sonner";
 import { format } from "date-fns";
 import clsx from "clsx";
@@ -90,7 +91,7 @@ function BookPageContent() {
 
   return (
     <div className="mx-auto max-w-2xl">
-      <h1 className="text-2xl font-bold text-gray-900">Book an Appointment</h1>
+      <PageHeader title="Book an Appointment" />
 
       <div className="mt-4 flex gap-2">
         {["service", "barber", "date", "confirm"].map((s, i) => (

@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Pagination } from "@/components/ui/pagination";
+import { PageHeader } from "@/components/ui/page-header";
 import { ShoppingBagIcon } from "@heroicons/react/24/outline";
 import { OrderStatus } from "@/lib/api/types";
 import { toast } from "sonner";
@@ -44,7 +45,7 @@ export default function OrdersPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-gray-900">My Orders</h1>
+      <PageHeader title="My Orders" />
 
       {data?.results.length === 0 ? (
         <EmptyState

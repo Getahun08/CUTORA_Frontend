@@ -7,6 +7,7 @@ import { publicApi } from "@/lib/api/endpoints";
 import { Spinner } from "@/components/ui/spinner";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { PageHeader } from "@/components/ui/page-header";
 import { ClockIcon } from "@heroicons/react/24/outline";
 
 export default function ServicesPage() {
@@ -24,7 +25,7 @@ export default function ServicesPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-gray-900">Services & Prices</h1>
+      <PageHeader title="Services & Prices" />
       <p className="mt-1 text-gray-600">Choose a service to get started</p>
 
       <div className="mt-8 space-y-4">

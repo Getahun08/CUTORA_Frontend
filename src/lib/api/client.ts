@@ -1,5 +1,7 @@
 import type { APIError } from "./types";
 
+const REQUEST_TIMEOUT_MS = 20_000;
+
 const API_ORIGIN = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000";
 
 /* In the browser, call our own origin and let the Next rewrites in
@@ -36,6 +38,7 @@ async function ensureCsrfToken(): Promise<string | null> {
       method: "GET",
       credentials: "include",
       headers: { Accept: "application/json" },
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     })
       .then(() => undefined)
       .catch(() => undefined)
@@ -112,12 +115,31 @@ async function request<T>(
     bodyContent = JSON.stringify(options.body);
   }
 
-  const res = await fetch(url.toString(), {
-    method,
-    headers,
-    body: bodyContent,
-    credentials: "include",
-  });
+  /* Without a deadline a request to an unreachable API never settles, and
+     every caller stays in its loading state indefinitely -- the header, for
+     instance, sits on its skeleton forever. Fail after 20s instead. */
+  let res: Response;
+  try {
+    res = await fetch(url.toString(), {
+      method,
+      headers,
+      body: bodyContent,
+      credentials: "include",
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+    });
+  } catch (cause) {
+    const timedOut = cause instanceof DOMException && cause.name === "TimeoutError";
+    throw new ApiResponseError(0, {
+      error: {
+        code: timedOut ? "timeout" : "network_error",
+        message: timedOut
+          ? "The server took too long to respond. Please try again."
+          : "Could not reach the server. Check your connection.",
+        fields: {},
+      },
+      request_id: "",
+    } as APIError);
+  }
 
   if (res.status === 204) return undefined as T;
 

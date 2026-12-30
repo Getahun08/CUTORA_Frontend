@@ -26,13 +26,13 @@ export function SearchInput({ value, onChange, placeholder = "Search...", deboun
 
   return (
     <div className={clsx("relative", className)}>
-      <MagnifyingGlassIcon className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+      <MagnifyingGlassIcon className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-faint" />
       <input
         type="search"
         value={local}
         onChange={(e) => setLocal(e.target.value)}
         placeholder={placeholder}
-        className="w-full rounded-lg border border-line bg-elevated py-2 pl-9 pr-3 text-sm text-ivory placeholder:text-gray-400 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold"
+        className="h-10 w-full rounded-control bg-elevated pl-9 pr-3 text-sm text-bright ring-1 ring-line-strong transition-shadow placeholder:text-faint hover:ring-gray-300 focus:outline-none focus:ring-2 focus:ring-gold"
       />
     </div>
   );

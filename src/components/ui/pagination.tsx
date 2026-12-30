@@ -13,8 +13,8 @@ interface PaginationProps {
 
 export function Pagination({ hasNext, hasPrevious, onNext, onPrevious, count }: PaginationProps) {
   return (
-    <div className="flex items-center justify-between border-t border-gray-200 pt-4">
-      <div className="text-sm text-gray-500">
+    <div className="flex items-center justify-between gap-4 border-t border-line pt-4">
+      <div className="text-xs text-faint">
         {count !== undefined && <span>{count} results</span>}
       </div>
       <div className="flex gap-2">

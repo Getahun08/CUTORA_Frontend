@@ -9,6 +9,7 @@ import { SearchInput } from "@/components/ui/search-input";
 import { Spinner } from "@/components/ui/spinner";
 import { Avatar } from "@/components/ui/avatar";
 import { Pagination } from "@/components/ui/pagination";
+import { PageHeader } from "@/components/ui/page-header";
 
 export default function PlatformUsersPage() {
   const [search, setSearch] = useState("");
@@ -32,7 +33,7 @@ export default function PlatformUsersPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-gray-900">User Management</h1>
+      <PageHeader title="User Management" />
 
       <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center">
         <SearchInput value={search} onChange={setSearch} placeholder="Search users..." className="sm:w-80" />

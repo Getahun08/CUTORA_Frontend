@@ -32,8 +32,8 @@ function FilterOption({ label, active, onClick }: { label: string; active: boole
     <button
       onClick={onClick}
       className={clsx(
-        "block w-full rounded-lg px-3 py-1.5 text-left text-sm transition-colors",
-        active ? "bg-primary-50 font-medium text-primary-700" : "text-gray-600 hover:bg-gray-50",
+        "block w-full rounded-control px-3 py-1.5 text-left text-sm transition-colors",
+        active ? "bg-primary-50 font-medium text-gold ring-1 ring-inset ring-gold-dim/40" : "text-muted hover:bg-elevated hover:text-ivory",
       )}
     >
       {label}

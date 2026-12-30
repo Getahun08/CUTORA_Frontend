@@ -1,45 +1,49 @@
-import { forwardRef, type SelectHTMLAttributes } from "react";
+import { forwardRef, useId, type SelectHTMLAttributes } from "react";
 import clsx from "clsx";
+import { Field, controlClass } from "./field";
 
 interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
   label?: string;
   error?: string;
+  helperText?: string;
   options: { value: string; label: string }[];
   placeholder?: string;
 }
 
+/* The chevron is an inline SVG data-URI tinted gold, so the control keeps the
+   brand accent without a wrapper element or an icon dependency. */
+const CHEVRON =
+  "url(\"data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%23d9a441' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3E%3C/svg%3E\")";
+
 export const Select = forwardRef<HTMLSelectElement, SelectProps>(
-  ({ label, error, options, placeholder, className, id, ...props }, ref) => {
-    const selectId = id || label?.toLowerCase().replace(/\s+/g, "-");
+  ({ label, error, helperText, options, placeholder, className, id, required, ...props }, ref) => {
+    const auto = useId();
+    const selectId = id || (label ? `${label.toLowerCase().replace(/\s+/g, "-")}-${auto}` : auto);
+
     return (
-      <div className="space-y-1">
-        {label && (
-          <label htmlFor={selectId} className="block text-sm font-medium text-gray-700">
-            {label}
-          </label>
-        )}
+      <Field id={selectId} label={label} error={error} helperText={helperText} required={required}>
         <select
           ref={ref}
           id={selectId}
-          className={clsx(
-            "block w-full appearance-none rounded-lg border bg-elevated px-3 py-2 pr-9 text-sm text-ivory transition-colors",
-            "bg-[url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 fill=%27none%27 viewBox=%270 0 20 20%27%3E%3Cpath stroke=%27%23d6b15c%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27 stroke-width=%271.5%27 d=%27m6 8 4 4 4-4%27/%3E%3C/svg%3E')]",
-            "bg-[length:1.25rem_1.25rem] bg-[right_0.5rem_center] bg-no-repeat",
-            "focus:outline-none focus:ring-2 focus:ring-offset-0",
-            error
-              ? "border-red-400 focus:border-danger focus:ring-danger"
-              : "border-line focus:border-gold focus:ring-gold",
-            className,
-          )}
+          required={required}
+          className={clsx(controlClass(!!error), "h-10 cursor-pointer appearance-none pr-9", className)}
+          style={{
+            backgroundImage: CHEVRON,
+            backgroundRepeat: "no-repeat",
+            backgroundPosition: "right 0.625rem center",
+            backgroundSize: "1.25rem 1.25rem",
+          }}
+          aria-invalid={!!error}
           {...props}
         >
           {placeholder && <option value="">{placeholder}</option>}
           {options.map((opt) => (
-            <option key={opt.value} value={opt.value}>{opt.label}</option>
+            <option key={opt.value} value={opt.value}>
+              {opt.label}
+            </option>
           ))}
         </select>
-        {error && <p className="text-sm text-red-600">{error}</p>}
-      </div>
+      </Field>
     );
   },
 );

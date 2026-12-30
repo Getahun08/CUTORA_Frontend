@@ -4,6 +4,7 @@ import { useApi } from "@/lib/hooks/use-api";
 import { platformApi } from "@/lib/api/endpoints";
 import { StatCard } from "@/features/dashboard/stat-card";
 import { Spinner } from "@/components/ui/spinner";
+import { PageHeader } from "@/components/ui/page-header";
 import {
   BuildingStorefrontIcon,
   UsersIcon,
@@ -20,7 +21,7 @@ export default function PlatformDashboardPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-gray-900">Platform Dashboard</h1>
+      <PageHeader title="Platform Dashboard" />
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard title="Total Shops" value={metrics?.total_shops ?? 0} icon={<BuildingStorefrontIcon className="h-6 w-6" />} />

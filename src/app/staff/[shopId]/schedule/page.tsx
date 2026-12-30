@@ -5,6 +5,7 @@ import { useApi } from "@/lib/hooks/use-api";
 import { staffApi } from "@/lib/api/endpoints";
 import { ScheduleView } from "@/features/dashboard/schedule-view";
 import { Spinner } from "@/components/ui/spinner";
+import { PageHeader } from "@/components/ui/page-header";
 import { format } from "date-fns";
 
 export default function SchedulePage() {
@@ -23,7 +24,7 @@ export default function SchedulePage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-gray-900">Today&apos;s Schedule</h1>
+      <PageHeader title="Today&apos;s Schedule" />
       <p className="mt-1 text-gray-600">{format(new Date(), "EEEE, MMMM d, yyyy")}</p>
       <div className="mt-6">
         <ScheduleView reservations={data?.results ?? []} />

@@ -11,6 +11,7 @@ import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Modal } from "@/components/ui/modal";
 import { Spinner } from "@/components/ui/spinner";
+import { PageHeader } from "@/components/ui/page-header";
 import { ConfirmDialog } from "@/features/orders/confirm-dialog";
 import { PlusIcon, TrashIcon } from "@heroicons/react/24/outline";
 import { toast } from "sonner";
@@ -60,7 +61,7 @@ export default function TeamPage() {
   return (
     <div>
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-gray-900">Team</h1>
+        <PageHeader title="Team" />
         <Button size="sm" onClick={() => setShowInvite(true)}>
           <PlusIcon className="h-4 w-4" /> Invite Member
         </Button>

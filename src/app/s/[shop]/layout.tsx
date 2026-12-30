@@ -73,10 +73,10 @@ export default function ShopLayout({ children }: { children: React.ReactNode }) 
                 key={link.href}
                 href={link.href}
                 className={clsx(
-                  "rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                  "rounded-control px-3 py-2 text-sm font-medium transition-colors",
                   pathname === link.href
-                    ? "bg-primary-50 text-primary-700 shadow-[inset_0_-2px_0_0_var(--color-gold)]"
-                    : "text-gray-600 hover:bg-elevated hover:text-ivory",
+                    ? "text-gold shadow-[inset_0_-2px_0_0_var(--color-gold)]"
+                    : "text-muted hover:bg-elevated hover:text-ivory",
                 )}
               >
                 {link.label}
@@ -86,9 +86,9 @@ export default function ShopLayout({ children }: { children: React.ReactNode }) 
               <Link
                 href={`/s/${shopSlug}/ai`}
                 className={clsx(
-                  "rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                  "rounded-control px-3 py-2 text-sm font-medium transition-colors",
                   pathname?.startsWith(`/s/${shopSlug}/ai`)
-                    ? "bg-primary-50 text-primary-700 shadow-[inset_0_-2px_0_0_var(--color-gold)]"
+                    ? "text-gold shadow-[inset_0_-2px_0_0_var(--color-gold)]"
                     : "text-gold hover:bg-primary-50",
                 )}
               >
@@ -139,7 +139,7 @@ export default function ShopLayout({ children }: { children: React.ReactNode }) 
                   "block rounded-lg px-3 py-2 text-sm font-medium",
                   pathname === link.href
                     ? "bg-primary-50 text-primary-700 shadow-[inset_2px_0_0_0_var(--color-gold)]"
-                    : "text-gray-600 hover:bg-elevated hover:text-ivory",
+                    : "text-muted hover:bg-elevated hover:text-ivory",
                 )}
               >
                 {link.label}

@@ -12,6 +12,7 @@ import { Select } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Spinner } from "@/components/ui/spinner";
+import { PageHeader } from "@/components/ui/page-header";
 import { HairLength, HairType, MaintenanceLevel, FaceShape, FaceFit } from "@/lib/api/types";
 import { toast } from "sonner";
 
@@ -68,7 +69,7 @@ export default function EditStylePage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-gray-900">Edit Style</h1>
+      <PageHeader title="Edit Style" />
       <Card className="mt-6">
         <CardContent>
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">

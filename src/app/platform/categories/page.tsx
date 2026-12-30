@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Modal } from "@/components/ui/modal";
 import { Spinner } from "@/components/ui/spinner";
+import { PageHeader } from "@/components/ui/page-header";
 import { PlusIcon, PencilIcon, TrashIcon } from "@heroicons/react/24/outline";
 
 export default function PlatformCategoriesPage() {
@@ -50,7 +51,7 @@ export default function PlatformCategoriesPage() {
   return (
     <div>
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-gray-900">Categories</h1>
+        <PageHeader title="Categories" />
         <Button onClick={openCreate}><PlusIcon className="mr-2 h-4 w-4" />Add Category</Button>
       </div>
 

@@ -49,11 +49,13 @@ function LoginPageContent() {
   return (
     <Card>
       <CardContent className="p-8">
-        <h1 className="text-2xl font-bold text-gray-900">Welcome back</h1>
-        <p className="mt-1 text-sm text-gray-600">Sign in to your CUTORA account</p>
+        <div className="mb-6">
+          <h1 className="text-h3 font-semibold text-ivory">Welcome back</h1>
+          <p className="mt-1.5 text-sm text-muted">Sign in to your CUTORA account</p>
+        </div>
 
         {error && (
-          <div className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</div>
+          <div className="mb-5 rounded-control bg-red-100 px-3.5 py-3 text-sm text-red-700 ring-1 ring-inset ring-red-300/40">{error}</div>
         )}
 
         <form onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-4">
@@ -72,7 +74,7 @@ function LoginPageContent() {
             {...register("password")}
           />
           <div className="flex items-center justify-between">
-            <Link href="/auth/forgot-password" className="text-sm text-primary-600 hover:text-primary-500">
+            <Link href="/auth/forgot-password" className="text-sm text-gold transition-colors hover:text-gold-light">
               Forgot password?
             </Link>
           </div>
@@ -81,9 +83,9 @@ function LoginPageContent() {
           </Button>
         </form>
 
-        <p className="mt-6 text-center text-sm text-gray-600">
+        <p className="mt-6 text-center text-sm text-muted">
           Don&apos;t have an account?{" "}
-          <Link href="/auth/signup" className="font-medium text-primary-600 hover:text-primary-500">
+          <Link href="/auth/signup" className="font-medium text-gold transition-colors hover:text-gold-light">
             Sign up
           </Link>
         </p>

@@ -9,6 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent } from "@/components/ui/card";
 import { Avatar } from "@/components/ui/avatar";
 import { Spinner } from "@/components/ui/spinner";
+import { PageHeader } from "@/components/ui/page-header";
 import { toast } from "sonner";
 import clsx from "clsx";
 
@@ -63,7 +64,7 @@ function OrderPageContent() {
 
   return (
     <div className="mx-auto max-w-lg">
-      <h1 className="text-2xl font-bold text-gray-900">Confirm Your Style</h1>
+      <PageHeader title="Confirm Your Style" />
 
       <Card className="mt-6">
         <CardContent className="flex gap-4">

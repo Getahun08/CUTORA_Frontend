@@ -1,340 +1,227 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   CUTORA — Premium Black & Gold design tokens
+   CUTORA DESIGN SYSTEM
    --------------------------------------------------------------------------
-   The app is dark-only. Two things happen in this @theme block:
+   One source of truth for colour, type, spacing, radius and elevation.
+   The app is dark-only; the palette is a warm near-black with champagne gold
+   as a restrained accent and ivory for reading.
 
-   1. SEMANTIC TOKENS (canvas / surface / elevated / gold / ivory / muted /
-      line / ink) are the vocabulary new code should use.
+   Two layers live in @theme:
 
-   2. The inherited `gray-*` and `primary-*` ramps are REMAPPED in place so the
-      ~400 existing utility classes across the app resolve to the new palette
-      without touching every component:
-        - `gray-*`    becomes a DARK neutral ramp. Low numbers are dark
-                      surfaces, high numbers are light text — the same
-                      direction the light theme used, so `text-gray-900`
-                      (headings) and `bg-gray-100` (hover) keep their meaning.
-        - `primary-*` becomes the gold ramp, so `text-primary-600` and
-                      `bg-primary-600` are champagne gold.
-      Do not "fix" these by hand in components; change them here.
+   1. SEMANTIC TOKENS — canvas / surface / elevated / gold / ivory / muted /
+      line. New code uses these.
+
+   2. REMAPPED RAMPS — the inherited `gray-*` and `primary-*` scales are
+      redefined here so the ~400 utility classes already written across the
+      app resolve to this palette without editing every component.
+      `gray-*` keeps its light-theme direction (low = surface, high = text),
+      `primary-*` becomes gold. Change the palette HERE, never per component.
+
+   Gold is an accent, not a theme: primary actions, active state, selection,
+   key figures. Never body copy, table fills or every icon.
    ========================================================================== */
 
 @theme {
-  /* ---- Brand palette ---------------------------------------------------- */
-  --color-canvas: #101010;   /* Deep Black     — app background            */
-  --color-surface: #1c1c1c;  /* Soft Black     — cards, panels, modals     */
-  --color-elevated: #252525;  /* Elevated Black — inputs, dropdowns, hovers */
-  --color-gold: #d6b15c;     /* Champagne Gold — primary accent            */
-  --color-gold-dim: #b89143;  /* Warm Gold      — secondary accent, borders */
-  --color-gold-light: #e5b653; /* Light Metallic Gold — gradient highlight    */
-  --color-ivory: #f5f1e8;    /* Ivory          — primary readable content  */
-  --color-muted: #a3a3a3;    /* Muted Gray     — secondary text            */
-  --color-line: #353535;     /* Border Gray    — dividers, subtle borders  */
-  --color-ink: #101010;      /* text ON gold surfaces                      */
+  /* ---- Surfaces: warm near-black, four steps of depth ------------------ */
+  --color-canvas: #090909;    /* page background                            */
+  --color-sunken: #111110;    /* wells, table headers, inset areas          */
+  --color-surface: #171715;   /* cards, panels, sidebars                    */
+  --color-elevated: #201f1b;  /* inputs, dropdowns, hover, modals           */
 
-  /* ---- Neutral ramp (remapped: dark surfaces → light text) -------------- */
-  --color-gray-50: #242424;
-  --color-gray-100: #2b2b2b;
-  --color-gray-200: #353535;
-  --color-gray-300: #434343;
-  --color-gray-400: #8a8a8a;
-  --color-gray-500: #a3a3a3;
-  --color-gray-600: #bdbdbd;
-  --color-gray-700: #f5f1e8;
-  --color-gray-800: #faf8f2;
+  /* ---- Gold: the accent ------------------------------------------------ */
+  --color-gold: #d9a441;      /* primary accent, CTAs, active state         */
+  --color-gold-light: #f0c66d; /* highlight, hover, gradient top stop        */
+  --color-gold-dim: #b8893a;  /* borders, secondary accents                 */
+
+  /* ---- Text ------------------------------------------------------------ */
+  --color-ivory: #f4efe4;     /* warm light, headings on dark               */
+  --color-bright: #f7f5f0;    /* primary body text                          */
+  --color-muted: #a7a49d;     /* secondary text, labels                     */
+  --color-faint: #77746d;     /* metadata, placeholders, disabled           */
+  --color-ink: #090909;       /* text ON gold                               */
+
+  /* ---- Lines: warm, low-contrast -------------------------------------- */
+  --color-line: #262521;      /* default divider / card border              */
+  --color-line-strong: #33322c; /* input border, emphasised divider          */
+
+  /* ---- Status (kept minimal and desaturated to suit the palette) ------- */
+  --color-success: #4ca97a;
+  --color-warning: #d9a441;
+  --color-danger: #d96a62;
+
+  /* ---- Neutral ramp, remapped (low = surface, high = text) ------------- */
+  --color-gray-50: #141413;
+  --color-gray-100: #1c1b19;
+  --color-gray-200: #262521;
+  --color-gray-300: #33322c;
+  --color-gray-400: #77746d;
+  --color-gray-500: #a7a49d;
+  --color-gray-600: #c7c3ba;
+  --color-gray-700: #f4efe4;
+  --color-gray-800: #f7f5f0;
   --color-gray-900: #ffffff;
   --color-gray-950: #ffffff;
 
-  /* ---- Primary ramp (remapped to gold) ---------------------------------- */
-  --color-primary-50: #241e12;
-  --color-primary-100: #302612;
-  --color-primary-200: #4a3c1c;
-  --color-primary-300: #6e5a2a;
-  --color-primary-400: #b89143;
-  --color-primary-500: #d6b15c;
-  --color-primary-600: #d6b15c;
-  --color-primary-700: #e0c27e;
-  --color-primary-800: #b89143;
-  --color-primary-900: #8a6b2f;
-  --color-primary-950: #241e12;
+  /* ---- Primary ramp, remapped to gold ---------------------------------- */
+  --color-primary-50: #1a1610;
+  --color-primary-100: #241e14;
+  --color-primary-200: #3a301c;
+  --color-primary-300: #5c4a28;
+  --color-primary-400: #b8893a;
+  --color-primary-500: #d9a441;
+  --color-primary-600: #d9a441;
+  --color-primary-700: #f0c66d;
+  --color-primary-800: #b8893a;
+  --color-primary-900: #8a6629;
+  --color-primary-950: #1a1610;
 
-  /* ---- Accent ramp (kept gold-adjacent so stray accent-* stays on-brand) - */
-  --color-accent-50: #241e12;
-  --color-accent-100: #302612;
-  --color-accent-200: #4a3c1c;
-  --color-accent-300: #6e5a2a;
-  --color-accent-400: #b89143;
-  --color-accent-500: #d6b15c;
-  --color-accent-600: #d6b15c;
-  --color-accent-700: #e0c27e;
-  --color-accent-800: #b89143;
-  --color-accent-900: #8a6b2f;
-  --color-accent-950: #241e12;
+  --color-accent-50: #1a1610;
+  --color-accent-100: #241e14;
+  --color-accent-200: #3a301c;
+  --color-accent-300: #5c4a28;
+  --color-accent-400: #b8893a;
+  --color-accent-500: #d9a441;
+  --color-accent-600: #d9a441;
+  --color-accent-700: #f0c66d;
+  --color-accent-800: #b8893a;
+  --color-accent-900: #8a6629;
+  --color-accent-950: #1a1610;
 
-  /* ---- Status ----------------------------------------------------------- */
-  --color-success: #35a66b;
-  --color-warning: #d6b15c;
-  --color-danger: #e05252;
+  /* ---- Non-brand hues folded onto the palette --------------------------
+     Any stray `bg-blue-100` or `text-purple-700` left in a page renders
+     on-brand instead of introducing navy, blue or purple. */
+  --color-blue-50: #141413;   --color-blue-100: #1c1b19;
+  --color-blue-200: #262521;  --color-blue-300: #33322c;
+  --color-blue-400: #77746d;  --color-blue-500: #a7a49d;
+  --color-blue-600: #c7c3ba;  --color-blue-700: #f4efe4;
+  --color-blue-800: #f7f5f0;  --color-blue-900: #ffffff;  --color-blue-950: #ffffff;
 
-  /* Status ramps remapped to dark tints so `bg-red-50`-style blocks stay dark
-     and `text-red-600`-style labels stay legible on them. */
-  --color-red-50: #2a1716;
-  --color-red-100: #3a1c1a;
-  --color-red-200: #522523;
-  --color-red-300: #7a3331;
-  --color-red-400: #c04644;
-  --color-red-500: #e05252;
-  --color-red-600: #e96c6c;
-  --color-red-700: #f09b9b;
-  --color-red-800: #f5bcbc;
-  --color-red-900: #fadada;
+  --color-indigo-50: #141413;  --color-indigo-100: #1c1b19;
+  --color-indigo-200: #262521; --color-indigo-300: #33322c;
+  --color-indigo-400: #77746d; --color-indigo-500: #a7a49d;
+  --color-indigo-600: #c7c3ba; --color-indigo-700: #f4efe4;
+  --color-indigo-800: #f7f5f0; --color-indigo-900: #ffffff; --color-indigo-950: #ffffff;
 
-  --color-green-50: #122219;
-  --color-green-100: #16301f;
-  --color-green-200: #1d4530;
-  --color-green-300: #246a44;
-  --color-green-400: #2d8d58;
-  --color-green-500: #35a66b;
-  --color-green-600: #4bbb82;
-  --color-green-700: #79d3a5;
-  --color-green-800: #a8e4c4;
-  --color-green-900: #d3f2e1;
+  --color-violet-50: #141413;  --color-violet-100: #1c1b19;
+  --color-violet-200: #262521; --color-violet-300: #33322c;
+  --color-violet-400: #77746d; --color-violet-500: #a7a49d;
+  --color-violet-600: #c7c3ba; --color-violet-700: #f4efe4;
+  --color-violet-800: #f7f5f0; --color-violet-900: #ffffff; --color-violet-950: #ffffff;
 
-  --color-yellow-50: #241e12;
-  --color-yellow-100: #302612;
-  --color-yellow-200: #4a3c1c;
-  --color-yellow-300: #6e5a2a;
-  --color-yellow-400: #b89143;
-  --color-yellow-500: #d6b15c;
-  --color-yellow-600: #e0c27e;
-  --color-yellow-700: #ead3a0;
-  --color-yellow-800: #f2e3c4;
-  --color-yellow-900: #f8f0dd;
+  --color-purple-50: #1a1610;  --color-purple-100: #241e14;
+  --color-purple-200: #3a301c; --color-purple-300: #5c4a28;
+  --color-purple-400: #b8893a; --color-purple-500: #d9a441;
+  --color-purple-600: #f0c66d; --color-purple-700: #f0c66d;
+  --color-purple-800: #f4efe4; --color-purple-900: #ffffff; --color-purple-950: #1a1610;
 
+  --color-fuchsia-50: #1a1610; --color-fuchsia-100: #241e14;
+  --color-fuchsia-500: #d9a441; --color-fuchsia-700: #f0c66d;
 
-  /* ---- Non-brand hues neutralised ---------------------------------------
-     CUTORA is black / gold / ivory only. Tailwind's cool ramps are remapped
-     onto the neutral scale so that any stray utility class left in a page
-     renders on-brand instead of introducing navy, blue or purple. */
+  --color-sky-50: #141413;  --color-sky-100: #1c1b19;  --color-sky-200: #262521;
+  --color-sky-300: #33322c; --color-sky-400: #77746d;  --color-sky-500: #a7a49d;
+  --color-sky-600: #c7c3ba; --color-sky-700: #f4efe4;  --color-sky-800: #f7f5f0;
+  --color-sky-900: #ffffff; --color-sky-950: #ffffff;
 
-  --color-blue-50: #242424;
-  --color-blue-100: #2b2b2b;
-  --color-blue-200: #353535;
-  --color-blue-300: #434343;
-  --color-blue-400: #8a8a8a;
-  --color-blue-500: #a3a3a3;
-  --color-blue-600: #bdbdbd;
-  --color-blue-700: #f5f1e8;
-  --color-blue-800: #faf8f2;
-  --color-blue-900: #ffffff;
-  --color-blue-950: #ffffff;
+  --color-cyan-50: #141413;  --color-cyan-100: #1c1b19;  --color-cyan-200: #262521;
+  --color-cyan-300: #33322c; --color-cyan-400: #77746d;  --color-cyan-500: #a7a49d;
+  --color-cyan-600: #c7c3ba; --color-cyan-700: #f4efe4;  --color-cyan-800: #f7f5f0;
+  --color-cyan-900: #ffffff; --color-cyan-950: #ffffff;
 
-  --color-indigo-50: #242424;
-  --color-indigo-100: #2b2b2b;
-  --color-indigo-200: #353535;
-  --color-indigo-300: #434343;
-  --color-indigo-400: #8a8a8a;
-  --color-indigo-500: #a3a3a3;
-  --color-indigo-600: #bdbdbd;
-  --color-indigo-700: #f5f1e8;
-  --color-indigo-800: #faf8f2;
-  --color-indigo-900: #ffffff;
-  --color-indigo-950: #ffffff;
+  --color-teal-50: #141413;  --color-teal-100: #16231c;  --color-teal-200: #1d3528;
+  --color-teal-300: #255039; --color-teal-400: #3a8560;  --color-teal-500: #4ca97a;
+  --color-teal-600: #6fc094; --color-teal-700: #9ad7b5;  --color-teal-800: #c2e8d3;
+  --color-teal-900: #e3f5eb; --color-teal-950: #141413;
 
-  --color-violet-50: #242424;
-  --color-violet-100: #2b2b2b;
-  --color-violet-200: #353535;
-  --color-violet-300: #434343;
-  --color-violet-400: #8a8a8a;
-  --color-violet-500: #a3a3a3;
-  --color-violet-600: #bdbdbd;
-  --color-violet-700: #f5f1e8;
-  --color-violet-800: #faf8f2;
-  --color-violet-900: #ffffff;
-  --color-violet-950: #ffffff;
+  --color-pink-50: #1a1610;  --color-pink-100: #241e14;
+  --color-pink-500: #d9a441; --color-pink-700: #f0c66d;
+  --color-rose-50: #231616;  --color-rose-100: #311b19;
+  --color-rose-500: #d96a62; --color-rose-700: #eb9a94;
 
-  --color-purple-50: #242424;
-  --color-purple-100: #2b2b2b;
-  --color-purple-200: #353535;
-  --color-purple-300: #434343;
-  --color-purple-400: #8a8a8a;
-  --color-purple-500: #a3a3a3;
-  --color-purple-600: #bdbdbd;
-  --color-purple-700: #f5f1e8;
-  --color-purple-800: #faf8f2;
-  --color-purple-900: #ffffff;
-  --color-purple-950: #ffffff;
+  --color-slate-50: #141413;  --color-slate-100: #1c1b19;  --color-slate-200: #262521;
+  --color-slate-300: #33322c; --color-slate-400: #77746d;  --color-slate-500: #a7a49d;
+  --color-slate-600: #c7c3ba; --color-slate-700: #f4efe4;  --color-slate-800: #f7f5f0;
+  --color-slate-900: #ffffff; --color-slate-950: #ffffff;
 
-  --color-fuchsia-50: #242424;
-  --color-fuchsia-100: #2b2b2b;
-  --color-fuchsia-200: #353535;
-  --color-fuchsia-300: #434343;
-  --color-fuchsia-400: #8a8a8a;
-  --color-fuchsia-500: #a3a3a3;
-  --color-fuchsia-600: #bdbdbd;
-  --color-fuchsia-700: #f5f1e8;
-  --color-fuchsia-800: #faf8f2;
-  --color-fuchsia-900: #ffffff;
-  --color-fuchsia-950: #ffffff;
+  --color-zinc-50: #141413;  --color-zinc-100: #1c1b19;  --color-zinc-200: #262521;
+  --color-zinc-300: #33322c; --color-zinc-400: #77746d;  --color-zinc-500: #a7a49d;
+  --color-zinc-600: #c7c3ba; --color-zinc-700: #f4efe4;  --color-zinc-800: #f7f5f0;
+  --color-zinc-900: #ffffff; --color-zinc-950: #ffffff;
 
-  --color-sky-50: #242424;
-  --color-sky-100: #2b2b2b;
-  --color-sky-200: #353535;
-  --color-sky-300: #434343;
-  --color-sky-400: #8a8a8a;
-  --color-sky-500: #a3a3a3;
-  --color-sky-600: #bdbdbd;
-  --color-sky-700: #f5f1e8;
-  --color-sky-800: #faf8f2;
-  --color-sky-900: #ffffff;
-  --color-sky-950: #ffffff;
+  --color-neutral-50: #141413;  --color-neutral-100: #1c1b19;
+  --color-neutral-200: #262521; --color-neutral-300: #33322c;
+  --color-neutral-400: #77746d; --color-neutral-500: #a7a49d;
+  --color-neutral-600: #c7c3ba; --color-neutral-700: #f4efe4;
+  --color-neutral-800: #f7f5f0; --color-neutral-900: #ffffff; --color-neutral-950: #ffffff;
 
-  --color-cyan-50: #242424;
-  --color-cyan-100: #2b2b2b;
-  --color-cyan-200: #353535;
-  --color-cyan-300: #434343;
-  --color-cyan-400: #8a8a8a;
-  --color-cyan-500: #a3a3a3;
-  --color-cyan-600: #bdbdbd;
-  --color-cyan-700: #f5f1e8;
-  --color-cyan-800: #faf8f2;
-  --color-cyan-900: #ffffff;
-  --color-cyan-950: #ffffff;
+  --color-stone-50: #141413;  --color-stone-100: #1c1b19;  --color-stone-200: #262521;
+  --color-stone-300: #33322c; --color-stone-400: #77746d;  --color-stone-500: #a7a49d;
+  --color-stone-600: #c7c3ba; --color-stone-700: #f4efe4;  --color-stone-800: #f7f5f0;
+  --color-stone-900: #ffffff; --color-stone-950: #ffffff;
 
-  --color-teal-50: #242424;
-  --color-teal-100: #2b2b2b;
-  --color-teal-200: #353535;
-  --color-teal-300: #434343;
-  --color-teal-400: #8a8a8a;
-  --color-teal-500: #a3a3a3;
-  --color-teal-600: #bdbdbd;
-  --color-teal-700: #f5f1e8;
-  --color-teal-800: #faf8f2;
-  --color-teal-900: #ffffff;
-  --color-teal-950: #ffffff;
+  /* Orange / amber fold into gold; emerald / lime into the green. */
+  --color-orange-50: #1a1610;  --color-orange-100: #241e14;
+  --color-orange-200: #3a301c; --color-orange-300: #5c4a28;
+  --color-orange-400: #b8893a; --color-orange-500: #d9a441;
+  --color-orange-600: #f0c66d; --color-orange-700: #f0c66d;
+  --color-orange-800: #f4efe4; --color-orange-900: #ffffff; --color-orange-950: #1a1610;
 
-  --color-pink-50: #242424;
-  --color-pink-100: #2b2b2b;
-  --color-pink-200: #353535;
-  --color-pink-300: #434343;
-  --color-pink-400: #8a8a8a;
-  --color-pink-500: #a3a3a3;
-  --color-pink-600: #bdbdbd;
-  --color-pink-700: #f5f1e8;
-  --color-pink-800: #faf8f2;
-  --color-pink-900: #ffffff;
-  --color-pink-950: #ffffff;
+  --color-amber-50: #1a1610;  --color-amber-100: #241e14;
+  --color-amber-200: #3a301c; --color-amber-300: #5c4a28;
+  --color-amber-400: #b8893a; --color-amber-500: #d9a441;
+  --color-amber-600: #f0c66d; --color-amber-700: #f0c66d;
+  --color-amber-800: #f4efe4; --color-amber-900: #ffffff; --color-amber-950: #1a1610;
 
-  --color-rose-50: #242424;
-  --color-rose-100: #2b2b2b;
-  --color-rose-200: #353535;
-  --color-rose-300: #434343;
-  --color-rose-400: #8a8a8a;
-  --color-rose-500: #a3a3a3;
-  --color-rose-600: #bdbdbd;
-  --color-rose-700: #f5f1e8;
-  --color-rose-800: #faf8f2;
-  --color-rose-900: #ffffff;
-  --color-rose-950: #ffffff;
+  --color-yellow-50: #1a1610;  --color-yellow-100: #241e14;
+  --color-yellow-200: #3a301c; --color-yellow-300: #5c4a28;
+  --color-yellow-400: #b8893a; --color-yellow-500: #d9a441;
+  --color-yellow-600: #f0c66d; --color-yellow-700: #f0c66d;
+  --color-yellow-800: #f4efe4; --color-yellow-900: #ffffff; --color-yellow-950: #1a1610;
 
-  --color-slate-50: #242424;
-  --color-slate-100: #2b2b2b;
-  --color-slate-200: #353535;
-  --color-slate-300: #434343;
-  --color-slate-400: #8a8a8a;
-  --color-slate-500: #a3a3a3;
-  --color-slate-600: #bdbdbd;
-  --color-slate-700: #f5f1e8;
-  --color-slate-800: #faf8f2;
-  --color-slate-900: #ffffff;
-  --color-slate-950: #ffffff;
+  --color-red-50: #231616;  --color-red-100: #311b19;  --color-red-200: #4a2522;
+  --color-red-300: #6e332e; --color-red-400: #b05950;  --color-red-500: #d96a62;
+  --color-red-600: #e28079; --color-red-700: #eb9a94;  --color-red-800: #f2bcb8;
+  --color-red-900: #f8dad8; --color-red-950: #231616;
 
-  --color-zinc-50: #242424;
-  --color-zinc-100: #2b2b2b;
-  --color-zinc-200: #353535;
-  --color-zinc-300: #434343;
-  --color-zinc-400: #8a8a8a;
-  --color-zinc-500: #a3a3a3;
-  --color-zinc-600: #bdbdbd;
-  --color-zinc-700: #f5f1e8;
-  --color-zinc-800: #faf8f2;
-  --color-zinc-900: #ffffff;
-  --color-zinc-950: #ffffff;
+  --color-green-50: #121f18;  --color-green-100: #16291e;  --color-green-200: #1d3d2b;
+  --color-green-300: #255c3e; --color-green-400: #3a8560;  --color-green-500: #4ca97a;
+  --color-green-600: #6fc094; --color-green-700: #9ad7b5;  --color-green-800: #c2e8d3;
+  --color-green-900: #e3f5eb; --color-green-950: #121f18;
 
-  --color-neutral-50: #242424;
-  --color-neutral-100: #2b2b2b;
-  --color-neutral-200: #353535;
-  --color-neutral-300: #434343;
-  --color-neutral-400: #8a8a8a;
-  --color-neutral-500: #a3a3a3;
-  --color-neutral-600: #bdbdbd;
-  --color-neutral-700: #f5f1e8;
-  --color-neutral-800: #faf8f2;
-  --color-neutral-900: #ffffff;
-  --color-neutral-950: #ffffff;
+  --color-emerald-50: #121f18;  --color-emerald-100: #16291e;
+  --color-emerald-500: #4ca97a; --color-emerald-700: #9ad7b5;
+  --color-lime-50: #121f18;     --color-lime-100: #16291e;
+  --color-lime-500: #4ca97a;    --color-lime-700: #9ad7b5;
 
-  --color-stone-50: #242424;
-  --color-stone-100: #2b2b2b;
-  --color-stone-200: #353535;
-  --color-stone-300: #434343;
-  --color-stone-400: #8a8a8a;
-  --color-stone-500: #a3a3a3;
-  --color-stone-600: #bdbdbd;
-  --color-stone-700: #f5f1e8;
-  --color-stone-800: #faf8f2;
-  --color-stone-900: #ffffff;
-  --color-stone-950: #ffffff;
+  /* ---- Type ------------------------------------------------------------ */
+  /* --font-sans is set from next/font in layout.tsx so Inter actually
+     loads; previously it was named here but never fetched, so everything
+     fell back to system-ui. */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
 
-  --color-orange-50: #241e12;
-  --color-orange-100: #302612;
-  --color-orange-200: #4a3c1c;
-  --color-orange-300: #6e5a2a;
-  --color-orange-400: #b89143;
-  --color-orange-500: #d6b15c;
-  --color-orange-600: #e0c27e;
-  --color-orange-700: #ead3a0;
-  --color-orange-800: #f2e3c4;
-  --color-orange-900: #f8f0dd;
-  --color-orange-950: #241e12;
+  --text-display: 4rem;        --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.035em;
+  --text-h1: 2.5rem;           --text-h1--line-height: 1.1;
+  --text-h1--letter-spacing: -0.025em;
+  --text-h2: 1.75rem;          --text-h2--line-height: 1.2;
+  --text-h2--letter-spacing: -0.02em;
+  --text-h3: 1.25rem;          --text-h3--line-height: 1.3;
+  --text-h3--letter-spacing: -0.01em;
+  --text-stat: 2rem;           --text-stat--line-height: 1;
+  --text-stat--letter-spacing: -0.03em;
+  --text-eyebrow: 0.6875rem;   --text-eyebrow--line-height: 1.2;
+  --text-eyebrow--letter-spacing: 0.18em;
 
-  --color-amber-50: #241e12;
-  --color-amber-100: #302612;
-  --color-amber-200: #4a3c1c;
-  --color-amber-300: #6e5a2a;
-  --color-amber-400: #b89143;
-  --color-amber-500: #d6b15c;
-  --color-amber-600: #e0c27e;
-  --color-amber-700: #ead3a0;
-  --color-amber-800: #f2e3c4;
-  --color-amber-900: #f8f0dd;
-  --color-amber-950: #241e12;
+  /* ---- Radius: three steps, used consistently -------------------------- */
+  --radius-control: 0.5rem;    /* buttons, inputs, badges                   */
+  --radius-card: 0.875rem;     /* cards, panels, modals                     */
+  --radius-feature: 1.25rem;   /* hero panels, media                        */
 
-  --color-emerald-50: #122219;
-  --color-emerald-100: #16301f;
-  --color-emerald-200: #1d4530;
-  --color-emerald-300: #246a44;
-  --color-emerald-400: #2d8d58;
-  --color-emerald-500: #35a66b;
-  --color-emerald-600: #4bbb82;
-  --color-emerald-700: #79d3a5;
-  --color-emerald-800: #a8e4c4;
-  --color-emerald-900: #d3f2e1;
-  --color-emerald-950: #122219;
-
-  --color-lime-50: #122219;
-  --color-lime-100: #16301f;
-  --color-lime-200: #1d4530;
-  --color-lime-300: #246a44;
-  --color-lime-400: #2d8d58;
-  --color-lime-500: #35a66b;
-  --color-lime-600: #4bbb82;
-  --color-lime-700: #79d3a5;
-  --color-lime-800: #a8e4c4;
-  --color-lime-900: #d3f2e1;
-  --color-lime-950: #122219;
-
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  /* ---- Elevation: shadow does the work, not borders -------------------- */
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-raised: 0 4px 16px -4px rgb(0 0 0 / 0.5);
+  --shadow-overlay: 0 24px 48px -12px rgb(0 0 0 / 0.7);
+  --shadow-gold: 0 8px 24px -8px rgb(217 164 65 / 0.3);
 }
 
 /* ==========================================================================
@@ -342,9 +229,8 @@
    ========================================================================== */
 
 @layer base {
-  /* Tailwind v4 defaults `border-*` to currentColor, which on a dark theme
-     paints stray white hairlines wherever a component wrote a bare `border`,
-     `border-b` or `border-t`. Pin the default to the brand divider instead. */
+  /* Tailwind v4 defaults border-* to currentColor, which paints white
+     hairlines wherever a component wrote a bare `border`. */
   *,
   ::after,
   ::before {
@@ -354,18 +240,27 @@
   html {
     color-scheme: dark;
     background-color: var(--color-canvas);
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
     background-color: var(--color-canvas);
-    color: var(--color-ivory);
+    color: var(--color-bright);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
-  /* Native form controls: without this the browser paints light widgets. */
-  input,
-  textarea,
-  select {
+  h1, h2, h3, h4 {
+    color: var(--color-ivory);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  input, textarea, select {
     color-scheme: dark;
   }
 
@@ -375,7 +270,7 @@
   }
 
   ::placeholder {
-    color: var(--color-gray-400);
+    color: var(--color-faint);
   }
 
   ::selection {
@@ -383,10 +278,72 @@
     color: var(--color-ink);
   }
 
-  /* Gold focus ring everywhere, replacing the browser default. */
   :focus-visible {
     outline: 2px solid var(--color-gold);
     outline-offset: 2px;
+    border-radius: var(--radius-control);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ==========================================================================
+   Reusable patterns
+   ========================================================================== */
+
+@layer components {
+  /* Small caps label above a heading. */
+  .eyebrow {
+    font-size: var(--text-eyebrow);
+    line-height: var(--text-eyebrow--line-height);
+    letter-spacing: var(--text-eyebrow--letter-spacing);
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--color-gold);
+  }
+
+  /* Hairline of gold along the top edge of a section or panel. */
+  .rule-gold {
+    background-image: linear-gradient(
+      to right,
+      transparent,
+      var(--color-gold) 50%,
+      transparent
+    );
+    height: 1px;
+  }
+
+  /* The standard panel: surface fill, hairline border, soft shadow. */
+  .panel {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Loading placeholder. */
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      var(--color-elevated) 25%,
+      #2a2924 50%,
+      var(--color-elevated) 75%
+    );
+    background-size: 200% 100%;
+    animation: cutora-shimmer 1.4s ease-in-out infinite;
+    border-radius: var(--radius-control);
+  }
+
+  @keyframes cutora-shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
   }
 }
 
@@ -396,25 +353,16 @@
 
 @layer base {
   * {
-    scrollbar-color: var(--color-line) transparent;
+    scrollbar-color: var(--color-line-strong) transparent;
+    scrollbar-width: thin;
   }
 
-  ::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
   ::-webkit-scrollbar-thumb {
-    background-color: var(--color-line);
+    background-color: var(--color-line-strong);
     border-radius: 9999px;
     border: 2px solid var(--color-canvas);
   }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background-color: var(--color-gold-dim);
-  }
+  ::-webkit-scrollbar-thumb:hover { background-color: var(--color-gold-dim); }
 }

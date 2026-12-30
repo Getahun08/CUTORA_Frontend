@@ -8,6 +8,7 @@ import { SearchInput } from "@/components/ui/search-input";
 import { Spinner } from "@/components/ui/spinner";
 import { Badge } from "@/components/ui/badge";
 import { Pagination } from "@/components/ui/pagination";
+import { PageHeader } from "@/components/ui/page-header";
 
 export default function PlatformStyleLibraryPage() {
   const [search, setSearch] = useState("");
@@ -27,7 +28,7 @@ export default function PlatformStyleLibraryPage() {
   return (
     <div>
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-gray-900">Style Library</h1>
+        <PageHeader title="Style Library" />
         <p className="text-sm text-gray-500">{data?.count ?? 0} total styles</p>
       </div>
 

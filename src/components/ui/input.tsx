@@ -1,44 +1,41 @@
-import { forwardRef, type InputHTMLAttributes } from "react";
+import { forwardRef, useId, type InputHTMLAttributes, type ReactNode } from "react";
 import clsx from "clsx";
+import { Field, controlClass } from "./field";
 
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   label?: string;
   error?: string;
   helperText?: string;
+  /** Icon rendered inside the control, on the left. */
+  icon?: ReactNode;
 }
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(
-  ({ label, error, helperText, className, id, ...props }, ref) => {
-    const inputId = id || label?.toLowerCase().replace(/\s+/g, "-");
+  ({ label, error, helperText, icon, className, id, required, ...props }, ref) => {
+    const auto = useId();
+    const inputId = id || (label ? `${label.toLowerCase().replace(/\s+/g, "-")}-${auto}` : auto);
+
     return (
-      <div className="space-y-1">
-        {label && (
-          <label htmlFor={inputId} className="block text-sm font-medium text-gray-700">
-            {label}
-          </label>
-        )}
-        <input
-          ref={ref}
-          id={inputId}
-          className={clsx(
-            "block w-full rounded-lg border bg-elevated px-3 py-2 text-sm text-ivory transition-colors",
-            "placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-offset-0",
-            error
-              ? "border-red-400 focus:border-danger focus:ring-danger"
-              : "border-line focus:border-gold focus:ring-gold",
-            className,
+      <Field id={inputId} label={label} error={error} helperText={helperText} required={required}>
+        <div className="relative">
+          {icon && (
+            <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-faint [&>svg]:size-4">
+              {icon}
+            </span>
           )}
-          aria-invalid={!!error}
-          aria-describedby={error ? `${inputId}-error` : helperText ? `${inputId}-helper` : undefined}
-          {...props}
-        />
-        {error && (
-          <p id={`${inputId}-error`} className="text-sm text-red-600">{error}</p>
-        )}
-        {helperText && !error && (
-          <p id={`${inputId}-helper`} className="text-sm text-gray-500">{helperText}</p>
-        )}
-      </div>
+          <input
+            ref={ref}
+            id={inputId}
+            required={required}
+            className={clsx(controlClass(!!error), "h-10", icon && "pl-9", className)}
+            aria-invalid={!!error}
+            aria-describedby={
+              error ? `${inputId}-error` : helperText ? `${inputId}-helper` : undefined
+            }
+            {...props}
+          />
+        </div>
+      </Field>
     );
   },
 );

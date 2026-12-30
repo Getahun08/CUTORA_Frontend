@@ -9,6 +9,7 @@ import { SearchInput } from "@/components/ui/search-input";
 import { Spinner } from "@/components/ui/spinner";
 import { Pagination } from "@/components/ui/pagination";
 import { EmptyState } from "@/components/ui/empty-state";
+import { PageHeader } from "@/components/ui/page-header";
 import { UsersIcon } from "@heroicons/react/24/outline";
 import { format, parseISO } from "date-fns";
 
@@ -28,7 +29,7 @@ export default function CustomersPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-gray-900">Customers</h1>
+      <PageHeader title="Customers" />
       <div className="mt-4">
         <SearchInput value={search} onChange={(q) => { setSearch(q); setCursor(null); }} placeholder="Search customers..." />
       </div>

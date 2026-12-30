@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
 import { Spinner } from "@/components/ui/spinner";
+import { PageHeader } from "@/components/ui/page-header";
 import { toast } from "sonner";
 import { useState } from "react";
 
@@ -46,7 +47,7 @@ export default function ShopHoursPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-gray-900">Shop Hours</h1>
+      <PageHeader title="Shop Hours" />
 
       <Card className="mt-6">
         <CardContent>

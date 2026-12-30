@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { meApi } from "@/lib/api/endpoints";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { PageHeader } from "@/components/ui/page-header";
 import { ConfirmDialog } from "@/features/orders/confirm-dialog";
 import { toast } from "sonner";
 
@@ -41,7 +42,7 @@ export default function PrivacyPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold text-gray-900">Privacy & Data</h1>
+      <PageHeader title="Privacy & Data" />
 
       <Card>
         <CardHeader>

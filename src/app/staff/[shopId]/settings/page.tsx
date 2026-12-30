@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { PageHeader } from "@/components/ui/page-header";
 import { toast } from "sonner";
 
 const schema = z.object({
@@ -41,7 +42,7 @@ export default function ShopSettingsPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-gray-900">Shop Settings</h1>
+      <PageHeader title="Shop Settings" />
 
       <Card className="mt-6">
         <CardHeader><h2 className="font-semibold">General</h2></CardHeader>

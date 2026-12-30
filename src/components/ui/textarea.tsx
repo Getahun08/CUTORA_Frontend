@@ -1,5 +1,6 @@
-import { forwardRef, type TextareaHTMLAttributes } from "react";
+import { forwardRef, useId, type TextareaHTMLAttributes } from "react";
 import clsx from "clsx";
+import { Field, controlClass } from "./field";
 
 interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
   label?: string;
@@ -8,37 +9,25 @@ interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
 }
 
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
-  ({ label, error, helperText, className, id, ...props }, ref) => {
-    const textareaId = id || label?.toLowerCase().replace(/\s+/g, "-");
+  ({ label, error, helperText, className, id, required, rows = 4, ...props }, ref) => {
+    const auto = useId();
+    const textareaId = id || (label ? `${label.toLowerCase().replace(/\s+/g, "-")}-${auto}` : auto);
+
     return (
-      <div className="space-y-1">
-        {label && (
-          <label htmlFor={textareaId} className="block text-sm font-medium text-gray-700">
-            {label}
-          </label>
-        )}
+      <Field id={textareaId} label={label} error={error} helperText={helperText} required={required}>
         <textarea
           ref={ref}
           id={textareaId}
-          className={clsx(
-            "block w-full rounded-lg border bg-elevated px-3 py-2 text-sm text-ivory transition-colors",
-            "placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-offset-0",
-            error
-              ? "border-red-400 focus:border-danger focus:ring-danger"
-              : "border-line focus:border-gold focus:ring-gold",
-            className,
-          )}
+          rows={rows}
+          required={required}
+          className={clsx(controlClass(!!error), "resize-y py-2.5 leading-relaxed", className)}
           aria-invalid={!!error}
-          aria-describedby={error ? `${textareaId}-error` : helperText ? `${textareaId}-helper` : undefined}
+          aria-describedby={
+            error ? `${textareaId}-error` : helperText ? `${textareaId}-helper` : undefined
+          }
           {...props}
         />
-        {error && (
-          <p id={`${textareaId}-error`} className="text-sm text-red-600">{error}</p>
-        )}
-        {helperText && !error && (
-          <p id={`${textareaId}-helper`} className="text-sm text-gray-500">{helperText}</p>
-        )}
-      </div>
+      </Field>
     );
   },
 );

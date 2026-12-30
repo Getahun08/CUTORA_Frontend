@@ -17,16 +17,16 @@ interface TabsProps {
 export function Tabs({ items, className }: TabsProps) {
   return (
     <TabGroup className={className}>
-      <TabList className="flex gap-1 border-b border-gray-200">
+      <TabList className="flex gap-1 overflow-x-auto border-b border-line">
         {items.map((item) => (
           <Tab
             key={item.label}
             className={({ selected }) =>
               clsx(
-                "px-4 py-2.5 text-sm font-medium outline-none transition-colors",
+                "-mb-px whitespace-nowrap border-b-2 px-4 py-2.5 text-sm font-medium outline-none transition-colors",
                 selected
-                  ? "border-b-2 border-primary-600 text-primary-600"
-                  : "text-gray-500 hover:text-gray-700",
+                  ? "border-gold text-gold"
+                  : "border-transparent text-muted hover:text-ivory",
               )
             }
           >

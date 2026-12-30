@@ -8,6 +8,7 @@ import { OrderQueue } from "@/features/dashboard/order-queue";
 import { Spinner } from "@/components/ui/spinner";
 import { Pagination } from "@/components/ui/pagination";
 import { Tabs } from "@/components/ui/tabs";
+import { PageHeader } from "@/components/ui/page-header";
 import { toast } from "sonner";
 
 const statusFilters = [
@@ -39,7 +40,7 @@ export default function StaffOrdersPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-gray-900">Orders</h1>
+      <PageHeader title="Orders" />
 
       <Tabs
         className="mt-4"

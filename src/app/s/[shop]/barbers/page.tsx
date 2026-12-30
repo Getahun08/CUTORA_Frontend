@@ -6,6 +6,7 @@ import { publicApi } from "@/lib/api/endpoints";
 import { Spinner } from "@/components/ui/spinner";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
+import { PageHeader } from "@/components/ui/page-header";
 
 export default function BarbersPage() {
   const params = useParams();
@@ -22,7 +23,7 @@ export default function BarbersPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-gray-900">Our Barbers</h1>
+      <PageHeader title="Our Barbers" />
       <p className="mt-1 text-gray-600">Meet the team</p>
 
       <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

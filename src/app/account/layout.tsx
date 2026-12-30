@@ -49,12 +49,12 @@ export default function AccountLayout({ children }: { children: React.ReactNode 
 
   return (
     <div className="min-h-screen bg-canvas">
-      <header className="border-b bg-surface">
+      <header className="border-b border-line bg-surface">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4">
           <Link href="/" aria-label="CUTORA home"><Logo variant="wordmark" size="md" /></Link>
         </div>
       </header>
-      <div className="mx-auto flex max-w-7xl gap-8 px-4 py-8">
+      <div className="mx-auto flex max-w-7xl gap-8 px-4 py-8 sm:px-6 lg:px-8">
         <aside className="hidden w-56 shrink-0 lg:block">
           <nav className="space-y-1">
             {navItems.map((item) => (
@@ -62,10 +62,10 @@ export default function AccountLayout({ children }: { children: React.ReactNode 
                 key={item.href}
                 href={item.href}
                 className={clsx(
-                  "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                  "flex items-center gap-3 rounded-control px-3 py-2 text-sm font-medium transition-colors [&>svg]:size-[1.125rem] [&>svg]:shrink-0",
                   pathname === item.href
-                    ? "bg-primary-50 text-primary-700 shadow-[inset_2px_0_0_0_var(--color-gold)]"
-                    : "text-gray-600 hover:bg-elevated hover:text-ivory",
+                    ? "bg-primary-50 text-gold shadow-[inset_2px_0_0_0_var(--color-gold)]"
+                    : "text-muted hover:bg-elevated hover:text-ivory",
                 )}
               >
                 <item.icon className="h-5 w-5" />

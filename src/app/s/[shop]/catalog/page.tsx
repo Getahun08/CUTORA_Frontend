@@ -7,7 +7,8 @@ import { publicApi, shopAdminApi } from "@/lib/api/endpoints";
 import { StyleGrid } from "@/features/catalog/style-grid";
 import { FilterBar } from "@/features/catalog/filter-bar";
 import { SearchBar } from "@/features/catalog/search-bar";
-import { Spinner } from "@/components/ui/spinner";
+import { PageHeader } from "@/components/ui/page-header";
+import { SkeletonStyleCard } from "@/components/ui/skeleton";
 import { Pagination } from "@/components/ui/pagination";
 import { Sheet } from "@/components/ui/sheet";
 import { AdjustmentsHorizontalIcon } from "@heroicons/react/24/outline";
@@ -44,10 +45,11 @@ export default function CatalogPage() {
 
   return (
     <div>
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold text-gray-900">Catalog</h1>
-        <p className="mt-1 text-gray-600">Browse our collection of hairstyles</p>
-      </div>
+      <PageHeader
+        eyebrow="Collection"
+        title="Hairstyle Collection"
+        description="Find the perfect style for your look."
+      />
 
       <div className="mb-6 flex items-center gap-3">
         <div className="flex-1">
@@ -55,7 +57,7 @@ export default function CatalogPage() {
         </div>
         <button
           onClick={() => setFilterSheetOpen(true)}
-          className="rounded-lg border border-gray-300 p-2 text-gray-600 hover:bg-gray-50 lg:hidden"
+          className="flex size-10 shrink-0 items-center justify-center rounded-control text-muted ring-1 ring-line-strong transition-colors hover:bg-elevated hover:text-ivory lg:hidden"
         >
           <AdjustmentsHorizontalIcon className="h-5 w-5" />
         </button>
@@ -72,8 +74,10 @@ export default function CatalogPage() {
 
         <div className="flex-1">
           {isLoading ? (
-            <div className="flex justify-center py-12">
-              <Spinner className="h-6 w-6 text-primary-600" />
+            <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+              {Array.from({ length: 6 }, (_, i) => (
+                <SkeletonStyleCard key={i} />
+              ))}
             </div>
           ) : (
             <>

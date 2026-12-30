@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { SearchInput } from "@/components/ui/search-input";
 import { Spinner } from "@/components/ui/spinner";
 import { Pagination } from "@/components/ui/pagination";
+import { PageHeader } from "@/components/ui/page-header";
 
 export default function PlatformAuditPage() {
   const [search, setSearch] = useState("");
@@ -36,8 +37,7 @@ export default function PlatformAuditPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-gray-900">Audit Log</h1>
-      <p className="mt-1 text-sm text-gray-500">Append-only record of all platform actions</p>
+      <PageHeader title="Audit Log" description="Append-only record of all platform actions" />
 
       <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center">
         <SearchInput value={search} onChange={setSearch} placeholder="Search by actor or target..." className="sm:w-80" />

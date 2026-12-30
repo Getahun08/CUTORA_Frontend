@@ -5,6 +5,7 @@ import { useParams, useRouter } from "next/navigation";
 import { useAuth } from "@/lib/hooks/use-auth";
 import { aiApi } from "@/lib/api/endpoints";
 import { Button } from "@/components/ui/button";
+import { BRAND } from "@/lib/brand-assets";
 import { toast } from "sonner";
 import {
   SparklesIcon,
@@ -78,6 +79,26 @@ export default function AILandingPage() {
             A short guided scan reads your face shape and proportions, then
             matches them against this shop&apos;s catalogue.
           </p>
+
+          {/* The three shots we ask for, so expectations are set before the
+              camera opens. */}
+          <div className="mt-8 flex items-end justify-center gap-3">
+            {(["front", "left", "right"] as const).map((view) => (
+              <figure key={view} className="w-20 sm:w-24">
+                <div className="overflow-hidden rounded-card border border-line bg-elevated">
+                  <img
+                    src={BRAND.aiExamples[view]}
+                    alt={`Example ${view} capture`}
+                    loading="lazy"
+                    className="aspect-[3/4] w-full object-cover"
+                  />
+                </div>
+                <figcaption className="mt-1.5 text-[0.6875rem] capitalize text-faint">
+                  {view}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
 
           {/* What the journey looks like, before it starts. */}
           <ol className="mt-8 flex flex-wrap items-center justify-center gap-x-2 gap-y-2 text-xs">

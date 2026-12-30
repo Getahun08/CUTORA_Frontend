@@ -274,6 +274,16 @@ export const staffApi = {
 // --- Shop Admin ---
 
 export const shopAdminApi = {
+  /** Shop admins may replace their own logo. The CUTORA logo is fixed. */
+  uploadLogo: (shopId: string, file: File) => {
+    const fd = new FormData();
+    fd.append("logo", file);
+    return api.upload<{ logo_key: string; logo_url: string }>(
+      `/staff/shops/${shopId}/logo/`,
+      fd,
+    );
+  },
+
   updateShop: (shopId: string, data: Partial<Shop>) =>
     api.patch<Shop>(`/staff/shops/${shopId}/`, data),
 
@@ -444,4 +454,15 @@ export const platformApi = {
     ),
 
   getMetrics: () => api.get<PlatformMetrics>("/platform/metrics/"),
+
+  /** Public read: the landing page needs the hero before anyone signs in. */
+  getBranding: () =>
+    api.get<{ landing_hero_image: string | null }>("/platform/branding/"),
+
+  /** Super admin only. */
+  updateLandingHero: (file: File) => {
+    const fd = new FormData();
+    fd.append("image", file);
+    return api.upload<{ landing_hero_image: string }>("/platform/branding/", fd, "PUT");
+  },
 };

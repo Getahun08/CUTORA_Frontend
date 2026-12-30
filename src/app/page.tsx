@@ -11,6 +11,7 @@ import {
 } from "@heroicons/react/24/outline";
 import { Logo } from "@/components/ui/logo";
 import { AuthNav } from "@/components/ui/auth-nav";
+import { HeroImage } from "@/components/ui/hero-image";
 
 const pillars = [
   { icon: ScissorsIcon, label: "AI Style\nRecommendation" },
@@ -81,9 +82,14 @@ export default function HomePage() {
     <div className="flex min-h-screen flex-col">
       {/* ── Navigation ─────────────────────────────────────────────── */}
       <header className="sticky top-0 z-50 border-b border-line/80 bg-canvas/80 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
-          <Link href="/" aria-label="CUTORA home" className="shrink-0">
-            <Logo variant="full" size="md" />
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:gap-6 sm:px-6 lg:px-8">
+          <Link href="/" aria-label="CUTORA home" className="min-w-0 shrink">
+            <span className="hidden sm:block">
+              <Logo variant="full" size="md" />
+            </span>
+            <span className="sm:hidden">
+              <Logo variant="wordmark" size="sm" />
+            </span>
           </Link>
 
           <nav className="hidden items-center gap-1 md:flex">
@@ -102,7 +108,7 @@ export default function HomePage() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <AuthNav />
           </div>
         </div>
@@ -153,32 +159,10 @@ export default function HomePage() {
                 </div>
               </div>
 
-              {/* Portrait placeholder. Deliberately not a stock photo: the
-                  shop's own imagery belongs here, and a tasteful frame beats
-                  a generic face. */}
+              {/* The brand portrait. Ships with the app; a super admin can
+                  replace it from here, and nobody else sees the control. */}
               <div className="relative">
-                <div className="relative aspect-[4/5] overflow-hidden rounded-feature border border-line bg-gradient-to-br from-surface via-elevated to-surface sm:aspect-[5/5] lg:aspect-[4/5]">
-                  <div
-                    aria-hidden
-                    className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/60 to-transparent"
-                  />
-                  <div className="flex h-full flex-col items-center justify-center gap-4 p-8 text-center">
-                    <ScissorsIcon className="size-10 text-gold-dim" />
-                    <p className="max-w-[18rem] text-sm leading-relaxed text-faint">
-                      Shop photography appears here. Upload a hero image in
-                      Shop&nbsp;Settings, or a style from the catalogue is used.
-                    </p>
-                  </div>
-                  {/* Corner brackets, echoing the AI capture frame. */}
-                  {[
-                    "left-5 top-5 border-l-2 border-t-2",
-                    "right-5 top-5 border-r-2 border-t-2",
-                    "bottom-5 left-5 border-b-2 border-l-2",
-                    "bottom-5 right-5 border-b-2 border-r-2",
-                  ].map((pos) => (
-                    <span key={pos} aria-hidden className={`absolute size-7 border-gold/35 ${pos}`} />
-                  ))}
-                </div>
+                <HeroImage />
               </div>
             </div>
 

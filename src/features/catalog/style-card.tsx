@@ -3,12 +3,12 @@
 import Link from "next/link";
 import { HeartIcon } from "@heroicons/react/24/outline";
 import { HeartIcon as HeartSolidIcon } from "@heroicons/react/24/solid";
-import { ScissorsIcon } from "@heroicons/react/24/outline";
 import type { Hairstyle } from "@/lib/api/types";
 import { useAuth } from "@/lib/hooks/use-auth";
 import { meApi } from "@/lib/api/endpoints";
 import { useState } from "react";
 import { toast } from "sonner";
+import { fallbackStyleImage } from "@/lib/brand-assets";
 
 interface StyleCardProps {
   style: Hairstyle;
@@ -52,19 +52,14 @@ export function StyleCard({ style, shopSlug }: StyleCardProps) {
       className="group relative block overflow-hidden rounded-card border border-line bg-surface transition-[border-color,box-shadow] duration-200 hover:border-gold-dim/50 hover:shadow-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
     >
       <div className="relative aspect-[4/5] overflow-hidden bg-elevated">
-        {primaryImage ? (
-          <img
-            src={primaryImage.url}
-            alt={primaryImage.alt_text || style.name}
-            loading="lazy"
-            className="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-          />
-        ) : (
-          <div className="flex size-full flex-col items-center justify-center gap-2 text-faint">
-            <ScissorsIcon className="size-7" />
-            <span className="text-xs">No image</span>
-          </div>
-        )}
+        {/* Styles without a photograph show a brand image rather than an
+            empty box, so the grid never looks broken. */}
+        <img
+          src={primaryImage?.url ?? fallbackStyleImage(style.id)}
+          alt={primaryImage?.alt_text || style.name}
+          loading="lazy"
+          className="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+        />
 
         {/* Scrim so the caption stays readable over any photograph. */}
         <div

@@ -205,6 +205,7 @@ export const api = {
   put: <T>(path: string, body?: unknown) =>
     request<T>("PUT", path, { body }),
   delete: <T>(path: string) => request<T>("DELETE", path),
-  upload: <T>(path: string, formData: FormData) =>
-    request<T>("POST", path, { formData }),
+  /** Multipart upload. `method` allows PUT where the endpoint expects it. */
+  upload: <T>(path: string, formData: FormData, method: "POST" | "PUT" = "POST") =>
+    request<T>(method, path, { formData }),
 };

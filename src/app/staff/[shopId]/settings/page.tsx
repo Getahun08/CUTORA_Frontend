@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { PageHeader } from "@/components/ui/page-header";
 import { toast } from "sonner";
+import { ShopLogoEditor } from "@/features/dashboard/shop-logo-editor";
 
 const schema = z.object({
   name: z.string().min(2),
@@ -42,7 +43,20 @@ export default function ShopSettingsPage() {
 
   return (
     <div>
-      <PageHeader title="Shop Settings" />
+      <PageHeader
+        eyebrow="Shop"
+        title="Shop Settings"
+        description="Your shop's details and branding."
+      />
+
+      <Card className="mb-6">
+        <CardHeader>
+          <h2 className="text-sm font-semibold text-ivory">Branding</h2>
+        </CardHeader>
+        <CardContent>
+          <ShopLogoEditor shopId={shopId} shopName="your shop" />
+        </CardContent>
+      </Card>
 
       <Card className="mt-6">
         <CardHeader><h2 className="font-semibold">General</h2></CardHeader>

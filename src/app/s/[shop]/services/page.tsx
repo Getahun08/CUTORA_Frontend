@@ -25,24 +25,23 @@ export default function ServicesPage() {
 
   return (
     <div>
-      <PageHeader title="Services & Prices" />
-      <p className="mt-1 text-gray-600">Choose a service to get started</p>
+      <PageHeader eyebrow="Pricing" title="Services & Prices" description="Choose a service to get started." />
 
       <div className="mt-8 space-y-4">
-        {services?.map((service) => (
+        {services?.results.map((service) => (
           <Card key={service.id}>
             <CardContent className="flex items-center justify-between">
               <div className="flex items-center gap-4">
-                <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary-50">
-                  <ClockIcon className="h-6 w-6 text-primary-600" />
+                <div className="flex size-12 items-center justify-center rounded-card bg-primary-50 ring-1 ring-gold-dim/25">
+                  <ClockIcon className="size-5 text-gold" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-gray-900">{service.name}</h3>
-                  <p className="text-sm text-gray-500">{service.duration_min} minutes</p>
+                  <h3 className="font-semibold text-ivory">{service.name}</h3>
+                  <p className="mt-0.5 text-xs text-faint">{service.duration_min} minutes</p>
                 </div>
               </div>
               <div className="flex items-center gap-4">
-                <span className="text-xl font-bold text-gray-900">
+                <span className="text-lg font-semibold tabular-nums text-gold">
                   {service.currency} {service.price}
                 </span>
                 <Link href={`/s/${shopSlug}/book?service=${service.id}`}>

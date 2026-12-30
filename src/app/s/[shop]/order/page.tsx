@@ -90,24 +90,24 @@ function OrderPageContent() {
             <button
               onClick={() => setSelectedBarber(null)}
               className={clsx(
-                "flex w-full items-center gap-3 rounded-lg border p-3 text-left transition-colors",
+                "flex w-full items-center gap-3 rounded-card border p-3 text-left transition-colors",
                 !selectedBarber ? "border-primary-500 bg-primary-50" : "border-gray-200 hover:border-gray-300",
               )}
             >
               <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gray-100 text-sm text-gray-500">?</div>
               <span className="text-sm font-medium text-gray-700">Any available barber</span>
             </button>
-            {barbers?.map((b) => (
+            {barbers?.results.map((b) => (
               <button
-                key={b.membership_id}
-                onClick={() => setSelectedBarber(b.membership_id)}
+                key={b.id}
+                onClick={() => setSelectedBarber(b.id)}
                 className={clsx(
-                  "flex w-full items-center gap-3 rounded-lg border p-3 text-left transition-colors",
-                  selectedBarber === b.membership_id ? "border-primary-500 bg-primary-50" : "border-gray-200 hover:border-gray-300",
+                  "flex w-full items-center gap-3 rounded-card border p-3 text-left transition-colors",
+                  selectedBarber === b.id ? "border-gold bg-primary-50" : "border-line hover:border-line-strong",
                 )}
               >
-                <Avatar src={b.photo_url} name={b.display_name} size="sm" />
-                <span className="text-sm font-medium text-gray-700">{b.display_name}</span>
+                <Avatar name={b.profile?.display_name ?? "Barber"} size="sm" />
+                <span className="text-sm font-medium text-gray-700">{(b.profile?.display_name ?? "Barber")}</span>
               </button>
             ))}
           </div>

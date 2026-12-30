@@ -23,6 +23,8 @@ import type {
   StyleOrder,
   TimeOff,
   TimeSlot,
+  PublicBarber,
+  AvailabilityResponse,
   User,
   WeeklyAvailability,
   PlatformUser,
@@ -49,13 +51,13 @@ export const publicApi = {
     api.get<Hairstyle>(`/public/shops/${slug}/hairstyles/${id}/`),
 
   getServices: (slug: string) =>
-    api.get<Service[]>(`/public/shops/${slug}/services/`),
+    api.get<PaginatedResponse<Service>>(`/public/shops/${slug}/services/`),
 
   getBarbers: (slug: string) =>
-    api.get<BarberProfile[]>(`/public/shops/${slug}/barbers/`),
+    api.get<PaginatedResponse<PublicBarber>>(`/public/shops/${slug}/barbers/`),
 
   getAvailability: (slug: string, params: Record<string, string>) =>
-    api.get<TimeSlot[]>(`/public/shops/${slug}/availability/`, params),
+    api.get<AvailabilityResponse>(`/public/shops/${slug}/availability/`, params),
 };
 
 // --- Auth ---

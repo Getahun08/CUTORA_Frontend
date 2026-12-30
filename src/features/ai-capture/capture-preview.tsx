@@ -12,21 +12,30 @@ interface CapturePreviewProps {
 
 export function CapturePreview({ imageUrl, viewLabel, onAccept, onRetake }: CapturePreviewProps) {
   return (
-    <div className="space-y-4">
-      <div className="relative overflow-hidden rounded-xl">
-        <img src={imageUrl} alt={`${viewLabel} preview`} className="w-full" />
-        <div className="absolute bottom-3 left-3 rounded-full bg-black/50 px-3 py-1 text-sm font-medium text-white">
+    <div>
+      <div className="relative overflow-hidden rounded-feature border border-line bg-black">
+        <img
+          src={imageUrl}
+          alt={`${viewLabel} preview`}
+          className="aspect-[3/4] w-full object-cover sm:aspect-[4/3]"
+        />
+        <span className="absolute left-4 top-4 rounded-full bg-black/60 px-3 py-1.5 text-xs font-medium text-ivory backdrop-blur-sm">
           {viewLabel}
-        </div>
+        </span>
       </div>
-      <div className="flex gap-3">
-        <Button variant="outline" onClick={onRetake} className="flex-1">
-          <ArrowPathIcon className="h-4 w-4" />
+
+      <p className="mt-4 text-center text-sm text-muted">
+        Is your whole face visible and in focus?
+      </p>
+
+      <div className="mt-4 flex gap-3">
+        <Button variant="outline" onClick={onRetake} fullWidth>
+          <ArrowPathIcon />
           Retake
         </Button>
-        <Button onClick={onAccept} className="flex-1">
-          <CheckIcon className="h-4 w-4" />
-          Accept
+        <Button onClick={onAccept} fullWidth>
+          <CheckIcon />
+          Use this photo
         </Button>
       </div>
     </div>

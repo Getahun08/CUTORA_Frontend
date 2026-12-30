@@ -84,7 +84,7 @@ export default function ShopHomePage() {
         )}
       </section>
 
-      {services && services.length > 0 && (
+      {services && services.results.length > 0 && (
         <section>
           <div className="flex items-center justify-between">
             <h2 className="text-2xl font-bold text-gray-900">Services</h2>
@@ -93,7 +93,7 @@ export default function ShopHomePage() {
             </Link>
           </div>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {services.slice(0, 6).map((service) => (
+            {services.results.slice(0, 6).map((service) => (
               <div key={service.id} className="flex items-center justify-between rounded-xl border p-4">
                 <div>
                   <h3 className="font-medium text-gray-900">{service.name}</h3>
@@ -108,7 +108,7 @@ export default function ShopHomePage() {
         </section>
       )}
 
-      {barbers && barbers.length > 0 && (
+      {barbers && barbers.results.length > 0 && (
         <section>
           <div className="flex items-center justify-between">
             <h2 className="text-2xl font-bold text-gray-900">Our Barbers</h2>
@@ -117,13 +117,15 @@ export default function ShopHomePage() {
             </Link>
           </div>
           <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {barbers.slice(0, 4).map((barber) => (
-              <div key={barber.membership_id} className="rounded-xl border p-4 text-center">
-                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary-100 text-xl font-bold text-primary-700">
-                  {barber.display_name.split(" ").map((n) => n[0]).join("").slice(0, 2)}
+            {barbers.results.slice(0, 4).map((barber) => (
+              <div key={barber.id} className="rounded-xl border p-4 text-center">
+                <div className="mx-auto flex size-16 items-center justify-center rounded-full bg-primary-100 text-xl font-semibold text-gold ring-1 ring-gold-dim/30">
+                  {(barber.profile?.display_name ?? "Barber").split(" ").map((n) => n[0]).join("").slice(0, 2)}
                 </div>
-                <h3 className="mt-3 font-medium text-gray-900">{barber.display_name}</h3>
-                {barber.bio && <p className="mt-1 text-sm text-gray-500 line-clamp-2">{barber.bio}</p>}
+                <h3 className="mt-3 font-medium text-ivory">{(barber.profile?.display_name ?? "Barber")}</h3>
+                {barber.profile?.bio && (
+                  <p className="mt-1 line-clamp-2 text-sm text-muted">{barber.profile.bio}</p>
+                )}
               </div>
             ))}
           </div>

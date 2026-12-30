@@ -389,10 +389,39 @@ export interface AuditLogEntry {
   at: string;
 }
 
+/** One bookable slot, as GET /public/shops/<slug>/availability/ returns it
+ *  inside { slots: [...] }. The API only ever returns slots that are free —
+ *  there is no `available` flag — so the UI derives that itself. */
+export interface AvailabilitySlot {
+  barber_id: UUID;
+  barber_name: string;
+  start: string;
+  end: string;
+}
+
+export interface AvailabilityResponse {
+  slots: AvailabilitySlot[];
+}
+
+/** What the slot picker renders. */
 export interface TimeSlot {
   start: string;
   end: string;
   available: boolean;
+  barber_id?: UUID;
+  barber_name?: string;
+}
+
+/** Mirrors BarberPublicSerializer: the membership id plus a nested profile.
+ *  There is no flat `membership_id` or `display_name` at the top level. */
+export interface PublicBarber {
+  id: UUID;
+  profile: {
+    display_name: string;
+    bio: string;
+    photo_key: string;
+    accepts_walk_ins: boolean;
+  } | null;
 }
 
 export interface DashboardStats {

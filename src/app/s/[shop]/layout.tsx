@@ -34,16 +34,33 @@ export default function ShopLayout({ children }: { children: React.ReactNode }) 
   if (shop.isLoading) {
     return (
       <div className="flex min-h-screen items-center justify-center">
-        <Spinner className="h-8 w-8 text-primary-600" />
+        <div className="size-7 animate-spin rounded-full border-2 border-line border-t-gold" />
       </div>
     );
   }
 
   if (!shop.shop) {
+    // "We couldn't reach the server" and "this shop doesn't exist" need
+    // different words — and only the first is worth retrying.
+    const unreachable = shop.error === "unavailable";
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center px-4">
-        <h1 className="text-2xl font-bold text-gray-900">Shop Not Available</h1>
-        <p className="mt-2 text-gray-600">This shop is not currently available.</p>
+      <div className="flex min-h-screen flex-col items-center justify-center px-4 text-center">
+        <h1 className="text-h2 font-semibold text-ivory">
+          {unreachable ? "We can&rsquo;t reach this shop right now" : "Shop not found"}
+        </h1>
+        <p className="mt-2 max-w-sm text-sm text-muted">
+          {unreachable
+            ? "The connection failed. Check your network and try again."
+            : "This shop may have been removed, or the link is wrong."}
+        </p>
+        {unreachable && (
+          <button
+            onClick={() => window.location.reload()}
+            className="mt-6 inline-flex h-10 items-center rounded-control bg-gold px-5 text-sm font-medium text-ink transition-colors hover:bg-gold-light"
+          >
+            Try again
+          </button>
+        )}
       </div>
     );
   }

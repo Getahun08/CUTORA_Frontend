@@ -29,8 +29,12 @@ services:
     # that behaviour.
     startCommand: npx next start -p $PORT
     envVars:
+      # Must be >= 22.12.0, and pinned to the version the build is verified on.
+      # @tailwindcss/node require()s magic-string, which is pure ESM; Node only
+      # gained native require(esm) in 22.12.0, so 22.11.0 failed the build with
+      # ERR_REQUIRE_ESM while the same commit built fine locally on 24.x.
       - key: NODE_VERSION
-        value: "22.11.0"
+        value: "24.21.0"
       # The cutora-api service's public URL, with scheme and no trailing
       # slash, e.g. https://cutora-api.onrender.com
       - key: NEXT_PUBLIC_API_BASE_URL

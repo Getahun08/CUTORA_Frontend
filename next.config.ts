@@ -29,7 +29,12 @@ const nextConfig: NextConfig = {
     ];
   },
   images: {
+    // next/image refuses any host not listed here. Media is served by Django
+    // in development and by R2 in production, so both must be allowed or
+    // every uploaded image renders as a broken optimiser request.
     remotePatterns: [
+      { protocol: "http", hostname: "localhost" },
+      { protocol: "http", hostname: "127.0.0.1" },
       {
         protocol: "https",
         hostname: "**.r2.cloudflarestorage.com",
@@ -39,6 +44,9 @@ const nextConfig: NextConfig = {
         hostname: "**.r2.dev",
       },
     ],
+    formats: ["image/avif", "image/webp"],
+    deviceSizes: [390, 640, 828, 1080, 1280, 1920],
+    imageSizes: [48, 64, 96, 128, 200, 256, 384],
   },
 };
 

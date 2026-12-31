@@ -13,6 +13,9 @@ interface CapturePreviewProps {
 export function CapturePreview({ imageUrl, viewLabel, onAccept, onRetake }: CapturePreviewProps) {
   return (
     <div>
+{/* Raw <img>: this is a blob: URL of the user's own capture.
+          next/image cannot optimise blobs, and this photograph is
+          measurement input — it must not be resampled or filtered. */}
       <div className="relative overflow-hidden rounded-feature border border-line bg-black">
         <img
           src={imageUrl}

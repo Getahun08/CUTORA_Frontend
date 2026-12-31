@@ -5,6 +5,7 @@ import { OrderStatus } from "@/lib/api/types";
 import { OrderStatusBadge } from "@/components/ui/status-badge";
 import { Button } from "@/components/ui/button";
 import { format, parseISO } from "date-fns";
+import { SmartImage } from "@/components/ui/smart-image";
 
 interface OrderQueueProps {
   orders: StyleOrder[];
@@ -21,7 +22,7 @@ export function OrderQueue({ orders, onAccept, onReject, onStart, onComplete }: 
         <div key={order.id} className="flex gap-4 p-4">
           <div className="h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-gray-100">
             {order.style_snapshot.image_url ? (
-              <img src={order.style_snapshot.image_url} alt="" className="h-full w-full object-cover" />
+              <SmartImage src={order.style_snapshot.image_url} alt={order.style_snapshot.name || "Style"} purpose="thumbnail" className="size-full rounded-none" />
             ) : (
               <div className="flex h-full items-center justify-center text-xs text-gray-400">No img</div>
             )}

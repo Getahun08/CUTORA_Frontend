@@ -17,6 +17,8 @@ import { HeartIcon as HeartSolid } from "@heroicons/react/24/solid";
 import { useState } from "react";
 import { meApi } from "@/lib/api/endpoints";
 import { toast } from "sonner";
+import { SmartImage } from "@/components/ui/smart-image";
+import { fallbackStyleImage } from "@/lib/brand-assets";
 
 const faceFitColors: Record<FaceFit, "green" | "gray" | "red"> = {
   [FaceFit.GOOD]: "green",
@@ -71,28 +73,32 @@ export default function StyleDetailPage() {
   return (
     <div className="grid gap-8 lg:grid-cols-2">
       <div>
-        <div className="aspect-[4/5] overflow-hidden rounded-xl bg-gray-100">
-          {style.images[selectedImage] ? (
-            <img
-              src={style.images[selectedImage].url}
-              alt={style.images[selectedImage].alt_text || style.name}
-              className="h-full w-full object-cover"
-            />
-          ) : (
-            <div className="flex h-full items-center justify-center text-gray-400">No image</div>
-          )}
-        </div>
+        <SmartImage
+          src={style.images[selectedImage]?.url}
+          fallbackSrc={fallbackStyleImage(style.id)}
+          alt={style.images[selectedImage]?.alt_text || `${style.name} hairstyle`}
+          purpose="hairstyleDetail"
+          priority
+          className="border border-line"
+        />
         {style.images.length > 1 && (
           <div className="mt-3 flex gap-2 overflow-x-auto">
             {style.images.map((img, i) => (
               <button
                 key={img.id}
                 onClick={() => setSelectedImage(i)}
-                className={`h-16 w-16 shrink-0 overflow-hidden rounded-lg border-2 ${
-                  i === selectedImage ? "border-primary-500" : "border-transparent"
+                aria-label={`View image ${i + 1}`}
+                aria-pressed={i === selectedImage}
+                className={`size-16 shrink-0 overflow-hidden rounded-card ring-2 transition-[box-shadow] ${
+                  i === selectedImage ? "ring-gold" : "ring-transparent hover:ring-line-strong"
                 }`}
               >
-                <img src={img.url} alt="" className="h-full w-full object-cover" />
+                <SmartImage
+                  src={img.url}
+                  alt=""
+                  purpose="thumbnail"
+                  className="size-full rounded-none"
+                />
               </button>
             ))}
           </div>

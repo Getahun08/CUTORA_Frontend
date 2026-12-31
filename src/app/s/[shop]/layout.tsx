@@ -14,6 +14,7 @@ import {
 } from "@heroicons/react/24/outline";
 import clsx from "clsx";
 import { useState } from "react";
+import { SmartImage } from "@/components/ui/smart-image";
 
 export default function ShopLayout({ children }: { children: React.ReactNode }) {
   const params = useParams();
@@ -46,7 +47,7 @@ export default function ShopLayout({ children }: { children: React.ReactNode }) 
     return (
       <div className="flex min-h-screen flex-col items-center justify-center px-4 text-center">
         <h1 className="text-h2 font-semibold text-ivory">
-          {unreachable ? "We can&rsquo;t reach this shop right now" : "Shop not found"}
+          {unreachable ? "We can\u2019t reach this shop right now" : "Shop not found"}
         </h1>
         <p className="mt-2 max-w-sm text-sm text-muted">
           {unreachable
@@ -78,7 +79,7 @@ export default function ShopLayout({ children }: { children: React.ReactNode }) 
             </button>
             <Link href={`/s/${shopSlug}`} className="flex items-center gap-2">
               {shop.shop.logo_url && (
-                <img src={shop.shop.logo_url} alt="" className="h-8 w-8 rounded-full object-cover" />
+                <SmartImage src={shop.shop.logo_url} alt={`${shop.shop.name} logo`} purpose="avatar" className="size-8" />
               )}
               <span className="text-lg font-bold text-gray-900">{shop.shop.name}</span>
             </Link>

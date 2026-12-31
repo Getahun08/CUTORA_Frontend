@@ -10,10 +10,13 @@ interface SearchBarProps {
   onSortChange: (s: string) => void;
 }
 
+/* Must match the OrderingFilter in the backend's HairstyleFilter. "popular"
+   used to be the default here but is not a valid choice, so every catalogue
+   request 400'd and the grid showed "No styles found". */
 const sortOptions = [
-  { value: "popular", label: "Most Popular" },
-  { value: "newest", label: "Newest" },
-  { value: "name", label: "Name A-Z" },
+  { value: "-newest", label: "Newest first" },
+  { value: "name", label: "Name A–Z" },
+  { value: "duration", label: "Quickest first" },
 ];
 
 export function SearchBar({ query, onQueryChange, sort, onSortChange }: SearchBarProps) {

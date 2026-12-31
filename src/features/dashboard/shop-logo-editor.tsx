@@ -33,6 +33,7 @@ export function ShopLogoEditor({
           src={current}
           fallbackSrc={BRAND.shopInterior}
           alt={`${shopName} logo`}
+          purpose="avatar"
           canEdit
           editLabel="Change logo"
           className="size-28 rounded-card border border-line sm:size-32"

@@ -1,4 +1,5 @@
 import clsx from "clsx";
+import { SmartImage } from "./smart-image";
 
 interface AvatarProps {
   src?: string | null;
@@ -18,10 +19,12 @@ export function Avatar({ src, name, size = "md", className }: AvatarProps) {
     .slice(0, 2);
 
   return src ? (
-    <img
+    <SmartImage
       src={src}
       alt={name}
-      className={clsx("shrink-0 rounded-full object-cover ring-1 ring-line", sizeClasses[size], className)}
+      purpose="avatar"
+      className={clsx("shrink-0 ring-1 ring-line", sizeClasses[size], className)}
+      fill
     />
   ) : (
     <div

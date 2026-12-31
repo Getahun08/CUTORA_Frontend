@@ -4,12 +4,18 @@ import { useRef, useState, type ReactNode } from "react";
 import clsx from "clsx";
 import { PhotoIcon, ArrowUpTrayIcon } from "@heroicons/react/24/outline";
 import { toast } from "sonner";
+import { SmartImage, type ImagePurpose } from "./smart-image";
+import { validateImageFile } from "@/lib/image-validation";
 
 interface EditableImageProps {
   /** Current image. Falls back to `fallbackSrc` when empty. */
   src?: string | null;
   /** Shipped default — used until someone uploads a replacement. */
-  fallbackSrc: string;
+  fallbackSrc?: string;
+  /** Drives aspect, cropping and treatment. */
+  purpose: ImagePurpose;
+  /** Stored focal point, e.g. "50% 20%". */
+  focalPoint?: string;
   alt: string;
   /** Show the change control. Callers pass the role check. */
   canEdit?: boolean;
@@ -24,8 +30,6 @@ interface EditableImageProps {
   priority?: boolean;
 }
 
-const MAX_BYTES = 8 * 1024 * 1024;
-const ALLOWED = ["image/jpeg", "image/png", "image/webp"];
 
 /**
  * An image that an authorised user can replace in place.
@@ -41,6 +45,8 @@ const ALLOWED = ["image/jpeg", "image/png", "image/webp"];
 export function EditableImage({
   src,
   fallbackSrc,
+  purpose,
+  focalPoint,
   alt,
   canEdit = false,
   onUpload,
@@ -54,17 +60,17 @@ export function EditableImage({
   const [preview, setPreview] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
-  const shown = preview ?? src ?? fallbackSrc;
+  const shown = preview ?? src ?? fallbackSrc ?? null;
 
   const pick = async (file: File) => {
-    if (!ALLOWED.includes(file.type)) {
-      toast.error("Use a JPEG, PNG or WebP image.");
+    // Sniffs the real format and measures the bitmap; a renamed .txt or a
+    // 40px logo is rejected here rather than after a pointless upload.
+    const verdict = await validateImageFile(file, purpose);
+    if (!verdict.ok) {
+      toast.error(verdict.message);
       return;
     }
-    if (file.size > MAX_BYTES) {
-      toast.error("That image is over 8 MB.");
-      return;
-    }
+    if (verdict.warning) toast.warning(verdict.warning);
 
     // Show it immediately; the upload confirms or rolls back.
     const localUrl = URL.createObjectURL(file);
@@ -89,16 +95,18 @@ export function EditableImage({
 
   return (
     <div className={clsx("group/img relative overflow-hidden", className)}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
+      <SmartImage
         src={shown}
         alt={alt}
-        loading={priority ? "eager" : "lazy"}
-        fetchPriority={priority ? "high" : undefined}
-        className={clsx("size-full object-cover", imgClassName)}
-      />
-
-      {children}
+        purpose={purpose}
+        focalPoint={focalPoint}
+        fallbackSrc={fallbackSrc}
+        priority={priority}
+        fill
+        className={clsx("size-full rounded-none bg-transparent", imgClassName)}
+      >
+        {children}
+      </SmartImage>
 
       {canEdit && (
         <>

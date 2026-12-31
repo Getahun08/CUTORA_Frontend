@@ -4,6 +4,7 @@ import type { StyleOrder } from "@/lib/api/types";
 import { OrderStatusBadge } from "@/components/ui/status-badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { format, parseISO } from "date-fns";
+import { SmartImage } from "@/components/ui/smart-image";
 
 interface OrderCardProps {
   order: StyleOrder;
@@ -16,7 +17,7 @@ export function OrderCard({ order, actions }: OrderCardProps) {
       <CardContent className="flex gap-4">
         <div className="h-20 w-20 shrink-0 overflow-hidden rounded-lg bg-gray-100">
           {order.style_snapshot.image_url ? (
-            <img src={order.style_snapshot.image_url} alt={order.style_snapshot.name} className="h-full w-full object-cover" />
+            <SmartImage src={order.style_snapshot.image_url} alt={order.style_snapshot.name} purpose="thumbnail" className="h-full w-full object-cover" />
           ) : (
             <div className="flex h-full items-center justify-center text-xs text-gray-400">No img</div>
           )}

@@ -6,6 +6,7 @@ import { useAuth } from "@/lib/hooks/use-auth";
 import { aiApi } from "@/lib/api/endpoints";
 import { Button } from "@/components/ui/button";
 import { BRAND } from "@/lib/brand-assets";
+import { SmartImage } from "@/components/ui/smart-image";
 import { toast } from "sonner";
 import {
   SparklesIcon,
@@ -85,14 +86,12 @@ export default function AILandingPage() {
           <div className="mt-8 flex items-end justify-center gap-3">
             {(["front", "left", "right"] as const).map((view) => (
               <figure key={view} className="w-20 sm:w-24">
-                <div className="overflow-hidden rounded-card border border-line bg-elevated">
-                  <img
-                    src={BRAND.aiExamples[view]}
-                    alt={`Example ${view} capture`}
-                    loading="lazy"
-                    className="aspect-[3/4] w-full object-cover"
-                  />
-                </div>
+                <SmartImage
+                  src={BRAND.aiExamples[view]}
+                  alt={`Example ${view} capture`}
+                  purpose="aiCapture"
+                  className="border border-line"
+                />
                 <figcaption className="mt-1.5 text-[0.6875rem] capitalize text-faint">
                   {view}
                 </figcaption>

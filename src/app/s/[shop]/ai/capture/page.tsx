@@ -151,6 +151,9 @@ export default function CapturePage() {
             <div className="grid grid-cols-3 gap-3">
               {views.map((v) => (
                 <figure key={v} className="group relative">
+{/* Raw <img>: this is a blob: URL of the user's own capture.
+          next/image cannot optimise blobs, and this photograph is
+          measurement input — it must not be resampled or filtered. */}
                   <div className="overflow-hidden rounded-card border border-line bg-elevated">
                     {previews[v] && (
                       <img

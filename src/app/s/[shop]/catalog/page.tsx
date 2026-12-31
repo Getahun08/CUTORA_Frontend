@@ -3,7 +3,8 @@
 import { useState, useMemo } from "react";
 import { useParams } from "next/navigation";
 import { useApi } from "@/lib/hooks/use-api";
-import { publicApi, shopAdminApi } from "@/lib/api/endpoints";
+import { publicApi } from "@/lib/api/endpoints";
+import type { Category } from "@/lib/api/types";
 import { StyleGrid } from "@/features/catalog/style-grid";
 import { FilterBar } from "@/features/catalog/filter-bar";
 import { SearchBar } from "@/features/catalog/search-bar";
@@ -17,7 +18,7 @@ export default function CatalogPage() {
   const params = useParams();
   const shopSlug = params.shop as string;
   const [query, setQuery] = useState("");
-  const [sort, setSort] = useState("popular");
+  const [sort, setSort] = useState("-newest");
   const [filters, setFilters] = useState({ category: "", length: "", hair_type: "", maintenance: "" });
   const [cursor, setCursor] = useState<string | null>(null);
   const [filterSheetOpen, setFilterSheetOpen] = useState(false);
@@ -38,10 +39,17 @@ export default function CatalogPage() {
     [shopSlug, JSON.stringify(apiParams)],
   );
 
-  const { data: categories } = useApi(
-    () => shopAdminApi.getCategories(shopSlug),
-    [shopSlug],
-  );
+  /* Categories came from a staff-only endpoint called with a slug instead of
+     a shop id, so a public visitor always got an empty filter. There is no
+     public categories route, so derive the list from the styles on show. */
+  const categories = useMemo<Category[]>(() => {
+    const seen = new Map<string, Category>();
+    for (const style of data?.results ?? []) {
+      const c = style.category;
+      if (c?.id && !seen.has(c.id)) seen.set(c.id, c);
+    }
+    return [...seen.values()];
+  }, [data]);
 
   return (
     <div>

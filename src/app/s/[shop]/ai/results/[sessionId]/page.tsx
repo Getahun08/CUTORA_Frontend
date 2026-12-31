@@ -11,6 +11,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { SparklesIcon, TrashIcon, ExclamationTriangleIcon } from "@heroicons/react/24/outline";
 import { toast } from "sonner";
 import { useEffect, useState } from "react";
+import { SmartImage } from "@/components/ui/smart-image";
 
 const confidenceColors: Record<ShapeConfidence, "green" | "blue" | "yellow"> = {
   [ShapeConfidence.CLEAR]: "green",
@@ -164,7 +165,7 @@ export default function AIResultsPage() {
                 <div className="flex gap-4">
                   <div className="size-24 shrink-0 overflow-hidden rounded-card border border-line bg-elevated">
                     {rec.hairstyle.primary_image ? (
-                      <img src={rec.hairstyle.primary_image.url} alt={rec.hairstyle.name} className="h-full w-full object-cover" />
+                      <SmartImage src={rec.hairstyle.primary_image?.url} alt={`${rec.hairstyle.name} hairstyle`} purpose="thumbnail" className="size-full rounded-none" />
                     ) : (
                       <div className="flex h-full items-center justify-center text-xs text-gray-400">No img</div>
                     )}

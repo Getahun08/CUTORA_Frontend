@@ -13,6 +13,7 @@ import { SearchInput } from "@/components/ui/search-input";
 import { PageHeader } from "@/components/ui/page-header";
 import { PlusIcon, PencilIcon, TrashIcon } from "@heroicons/react/24/outline";
 import { toast } from "sonner";
+import { SmartImage } from "@/components/ui/smart-image";
 
 export default function CatalogManagementPage() {
   const params = useParams();
@@ -62,7 +63,7 @@ export default function CatalogManagementPage() {
             <div key={style.id} className="flex items-center gap-4 p-4">
               <div className="h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-gray-100">
                 {style.primary_image ? (
-                  <img src={style.primary_image.url} alt="" className="h-full w-full object-cover" />
+                  <SmartImage src={style.primary_image?.url} alt={`${style.name} hairstyle`} purpose="thumbnail" className="size-full rounded-none" />
                 ) : (
                   <div className="flex h-full items-center justify-center text-xs text-gray-400">No img</div>
                 )}

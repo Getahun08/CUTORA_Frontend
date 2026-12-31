@@ -12,6 +12,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { PageHeader } from "@/components/ui/page-header";
 import { toast } from "sonner";
 import clsx from "clsx";
+import { SmartImage } from "@/components/ui/smart-image";
 
 function OrderPageContent() {
   const params = useParams();
@@ -70,7 +71,7 @@ function OrderPageContent() {
         <CardContent className="flex gap-4">
           <div className="h-28 w-28 shrink-0 overflow-hidden rounded-lg bg-gray-100">
             {primaryImage ? (
-              <img src={primaryImage.url} alt={style.name} className="h-full w-full object-cover" />
+              <SmartImage src={primaryImage?.url} alt={`${style.name} hairstyle`} purpose="thumbnail" className="size-full rounded-none" />
             ) : (
               <div className="flex h-full items-center justify-center text-gray-400">No img</div>
             )}

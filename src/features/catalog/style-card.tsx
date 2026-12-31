@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { HeartIcon } from "@heroicons/react/24/outline";
+import { HeartIcon, ArrowRightIcon } from "@heroicons/react/24/outline";
 import { HeartIcon as HeartSolidIcon } from "@heroicons/react/24/solid";
 import type { Hairstyle } from "@/lib/api/types";
 import { useAuth } from "@/lib/hooks/use-auth";
@@ -9,6 +9,7 @@ import { meApi } from "@/lib/api/endpoints";
 import { useState } from "react";
 import { toast } from "sonner";
 import { fallbackStyleImage } from "@/lib/brand-assets";
+import { SmartImage } from "@/components/ui/smart-image";
 
 interface StyleCardProps {
   style: Hairstyle;
@@ -51,14 +52,16 @@ export function StyleCard({ style, shopSlug }: StyleCardProps) {
       href={`/s/${shopSlug}/catalog/${style.id}`}
       className="group relative block overflow-hidden rounded-card border border-line bg-surface transition-[border-color,box-shadow] duration-200 hover:border-gold-dim/50 hover:shadow-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
     >
-      <div className="relative aspect-[4/5] overflow-hidden bg-elevated">
-        {/* Styles without a photograph show a brand image rather than an
-            empty box, so the grid never looks broken. */}
-        <img
-          src={primaryImage?.url ?? fallbackStyleImage(style.id)}
-          alt={primaryImage?.alt_text || style.name}
-          loading="lazy"
-          className="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+      <div className="relative aspect-[4/5] overflow-hidden rounded-t-card bg-elevated">
+        {/* Styles with no photograph of their own fall back to a brand
+            image, so the grid is never a list of empty boxes. */}
+        <SmartImage
+          src={primaryImage?.url}
+          fallbackSrc={fallbackStyleImage(style.id)}
+          alt={primaryImage?.alt_text || `${style.name} hairstyle`}
+          purpose="hairstyle"
+          fill
+          className="size-full rounded-none transition-transform duration-500 ease-out group-hover:scale-[1.04]"
         />
 
         {/* Scrim so the caption stays readable over any photograph. */}
@@ -81,18 +84,33 @@ export function StyleCard({ style, shopSlug }: StyleCardProps) {
           )}
         </button>
 
-        <div className="absolute inset-x-0 bottom-0 p-4">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 p-4">
+          <p className="mb-1 truncate text-[0.6875rem] uppercase tracking-wider text-gold">
+            {style.category?.name}
+          </p>
           <h3 className="truncate text-[0.9375rem] font-semibold text-ivory">{style.name}</h3>
-          <p className="mt-0.5 truncate text-xs text-muted">{style.category?.name}</p>
+          {style.description && (
+            <p className="mt-1 line-clamp-2 text-xs leading-snug text-muted">
+              {style.description}
+            </p>
+          )}
         </div>
       </div>
 
-      <div className="flex items-center gap-3 px-4 py-3 text-[0.6875rem] text-faint">
-        <span className="text-gold">{style.typical_minutes} min</span>
-        <span aria-hidden className="size-0.5 rounded-full bg-line-strong" />
-        <span className="capitalize">{style.length?.toLowerCase()}</span>
-        <span aria-hidden className="size-0.5 rounded-full bg-line-strong" />
-        <span className="capitalize">{style.maintenance?.toLowerCase()} upkeep</span>
+      <div className="flex items-center justify-between gap-3 px-4 py-3">
+        <div className="flex min-w-0 items-center gap-2 text-[0.6875rem] text-faint">
+          <span className="whitespace-nowrap text-gold">{style.typical_minutes} min</span>
+          <span aria-hidden className="size-0.5 shrink-0 rounded-full bg-line-strong" />
+          <span className="truncate capitalize">{style.length?.toLowerCase()}</span>
+          <span aria-hidden className="hidden size-0.5 shrink-0 rounded-full bg-line-strong sm:block" />
+          <span className="hidden truncate capitalize sm:block">
+            {style.maintenance?.toLowerCase()} upkeep
+          </span>
+        </div>
+        <span className="flex shrink-0 items-center gap-1 whitespace-nowrap text-[0.6875rem] font-medium text-muted transition-colors group-hover:text-gold">
+          View
+          <ArrowRightIcon className="size-3 transition-transform group-hover:translate-x-0.5" />
+        </span>
       </div>
     </Link>
   );

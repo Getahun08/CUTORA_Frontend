@@ -1,0 +1,40 @@
+# Render blueprint for the CUTORA web client — free tier.
+#
+# Next.js runs here as an ordinary Node web service, so the whole product
+# (this plus cutora-api) lives on one platform. The database stays on Neon.
+#
+# NEXT_PUBLIC_API_BASE_URL must point at the deployed backend. It is read in
+# two places with different timing:
+#
+#   - next.config.ts rewrites, evaluated when the server boots, so the
+#     /api and /_allauth proxy picks it up at runtime.
+#   - lib/api/client.ts, where Next inlines NEXT_PUBLIC_* at BUILD time.
+#
+# Because of the second, changing this value needs a rebuild, not just a
+# restart. Render rebuilds on an env var change, so that is handled — but it
+# is why the value must be set before the first build rather than after.
+
+services:
+  - type: web
+    name: cutora-web
+    runtime: node
+    plan: free
+    region: frankfurt            # same region as cutora-api
+    buildCommand: npm ci && npm run build
+    # next start honours $PORT, but naming it explicitly avoids depending on
+    # that behaviour.
+    startCommand: npx next start -p $PORT
+    envVars:
+      - key: NODE_VERSION
+        value: "22.11.0"
+      - key: NODE_ENV
+        value: production
+
+      # The cutora-api service's public URL, with scheme and no trailing
+      # slash, e.g. https://cutora-api.onrender.com
+      - key: NEXT_PUBLIC_API_BASE_URL
+        sync: false
+
+      # This service's own public URL, e.g. https://cutora-web.onrender.com
+      - key: NEXT_PUBLIC_APP_URL
+        sync: false

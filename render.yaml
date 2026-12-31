@@ -20,16 +20,17 @@ services:
     runtime: node
     plan: free
     region: frankfurt            # same region as cutora-api
-    buildCommand: npm ci && npm run build
+    # --include=dev is required: the build tools (typescript, tailwindcss,
+    # @tailwindcss/postcss) are devDependencies, and npm ci skips those
+    # whenever NODE_ENV=production. Without typescript, Next cannot read
+    # tsconfig.json, so the @/* path alias silently stops resolving.
+    buildCommand: npm ci --include=dev && npm run build
     # next start honours $PORT, but naming it explicitly avoids depending on
     # that behaviour.
     startCommand: npx next start -p $PORT
     envVars:
       - key: NODE_VERSION
         value: "22.11.0"
-      - key: NODE_ENV
-        value: production
-
       # The cutora-api service's public URL, with scheme and no trailing
       # slash, e.g. https://cutora-api.onrender.com
       - key: NEXT_PUBLIC_API_BASE_URL
